@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='720.00pt' height='432.00pt' viewBox='0 0 720.00 432.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw0MzIuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='432.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw0MzIuMDA=)'>
+<rect x='0.00' y='-0.00000000000011' width='720.00' height='432.00' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+<polyline points='52.90,339.42 680.15,339.42 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='52.90,297.17 680.15,297.17 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='52.90,237.62 680.15,237.62 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='52.90,195.37 680.15,195.37 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='52.90,135.82 680.15,135.82 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='52.90,93.57 680.15,93.57 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<rect x='123.81' y='60.80' width='218.17' height='288.76' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #EBEBEB;' />
+<text x='232.89' y='76.91' text-anchor='middle' style='font-size: 10.81px;fill: #5E5650; font-family: "Arial";' textLength='84.00px' lengthAdjust='spacingAndGlyphs'>COVID disruption</text>
+<line x1='52.90' y1='297.17' x2='680.15' y2='297.17' style='stroke-width: 1.16; stroke: #5E5650; stroke-dasharray: 6.21,6.21; stroke-linecap: butt;' />
+<polygon points='69.26,122.95 178.35,126.62 287.44,135.24 396.52,130.37 505.61,134.56 614.70,127.17 614.70,201.52 505.61,202.29 396.52,211.36 287.44,224.81 178.35,198.72 69.26,205.91 ' style='stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #C8551E; fill-opacity: 0.15;' />
+<polyline points='69.26,122.95 178.35,126.62 287.44,135.24 396.52,130.37 505.61,134.56 614.70,127.17 ' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt;' />
+<polyline points='614.70,201.52 505.61,202.29 396.52,211.36 287.44,224.81 178.35,198.72 69.26,205.91 ' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt;' />
+<polygon points='69.26,247.86 178.35,242.15 287.44,239.89 396.52,233.76 505.61,241.57 614.70,240.14 614.70,315.16 505.61,307.83 396.52,314.78 287.44,323.79 178.35,324.63 69.26,319.50 ' style='stroke-width: 0.00; stroke: none; stroke-linecap: butt; fill: #3A6FB0; fill-opacity: 0.15;' />
+<polyline points='69.26,247.86 178.35,242.15 287.44,239.89 396.52,233.76 505.61,241.57 614.70,240.14 ' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt;' />
+<polyline points='614.70,315.16 505.61,307.83 396.52,314.78 287.44,323.79 178.35,324.63 69.26,319.50 ' style='stroke-width: 1.16; stroke: none; stroke-linecap: butt;' />
+<polyline points='69.26,163.45 178.35,159.75 287.44,174.27 396.52,165.27 505.61,170.26 614.70,165.57 ' style='stroke-width: 2.35; stroke: #C8551E; stroke-linecap: butt;' />
+<polyline points='69.26,283.58 178.35,276.39 287.44,278.12 396.52,276.65 505.61,273.55 614.70,283.84 ' style='stroke-width: 2.35; stroke: #3A6FB0; stroke-linecap: butt;' />
+<circle cx='69.26' cy='163.45' r='2.95' style='stroke-width: 0.77; stroke: #C8551E; fill: #C8551E;' />
+<circle cx='178.35' cy='159.75' r='2.95' style='stroke-width: 0.77; stroke: #C8551E; fill: #C8551E;' />
+<circle cx='287.44' cy='174.27' r='2.95' style='stroke-width: 0.77; stroke: #C8551E; fill: #C8551E;' />
+<circle cx='396.52' cy='165.27' r='2.95' style='stroke-width: 0.77; stroke: #C8551E; fill: #C8551E;' />
+<circle cx='505.61' cy='170.26' r='2.95' style='stroke-width: 0.77; stroke: #C8551E; fill: #C8551E;' />
+<circle cx='614.70' cy='165.57' r='2.95' style='stroke-width: 0.77; stroke: #C8551E; fill: #C8551E;' />
+<circle cx='69.26' cy='283.58' r='2.95' style='stroke-width: 0.77; stroke: #3A6FB0; fill: #3A6FB0;' />
+<circle cx='178.35' cy='276.39' r='2.95' style='stroke-width: 0.77; stroke: #3A6FB0; fill: #3A6FB0;' />
+<circle cx='287.44' cy='278.12' r='2.95' style='stroke-width: 0.77; stroke: #3A6FB0; fill: #3A6FB0;' />
+<circle cx='396.52' cy='276.65' r='2.95' style='stroke-width: 0.77; stroke: #3A6FB0; fill: #3A6FB0;' />
+<circle cx='505.61' cy='273.55' r='2.95' style='stroke-width: 0.77; stroke: #3A6FB0; fill: #3A6FB0;' />
+<circle cx='614.70' cy='283.84' r='2.95' style='stroke-width: 0.77; stroke: #3A6FB0; fill: #3A6FB0;' />
+<text x='617.95' y='163.55' style='font-size: 11.10px;fill: #C8551E; font-family: "Arial";' textLength='27.14px' lengthAdjust='spacingAndGlyphs'>Black</text>
+<text x='617.95' y='175.53' style='font-size: 11.10px;fill: #C8551E; font-family: "Arial";' textLength='27.14px' lengthAdjust='spacingAndGlyphs'>2.45x</text>
+<text x='619.80' y='281.82' style='font-size: 11.10px;fill: #3A6FB0; font-family: "Arial";' textLength='42.56px' lengthAdjust='spacingAndGlyphs'>Hispanic</text>
+<text x='617.95' y='293.81' style='font-size: 11.10px;fill: #3A6FB0; font-family: "Arial";' textLength='27.14px' lengthAdjust='spacingAndGlyphs'>1.10x</text>
+<text x='47.52' y='342.86' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='23.45px' lengthAdjust='spacingAndGlyphs'>0.75x</text>
+<text x='47.52' y='300.61' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='23.45px' lengthAdjust='spacingAndGlyphs'>1.00x</text>
+<text x='47.52' y='241.06' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='23.45px' lengthAdjust='spacingAndGlyphs'>1.50x</text>
+<text x='47.52' y='198.81' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='23.45px' lengthAdjust='spacingAndGlyphs'>2.00x</text>
+<text x='47.52' y='139.26' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='23.45px' lengthAdjust='spacingAndGlyphs'>3.00x</text>
+<text x='47.52' y='97.01' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='23.45px' lengthAdjust='spacingAndGlyphs'>4.00x</text>
+<text x='69.26' y='376.24' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='35.16px' lengthAdjust='spacingAndGlyphs'>2018-19</text>
+<text x='69.26' y='386.61' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='58.39px' lengthAdjust='spacingAndGlyphs'>Black n = 220</text>
+<text x='69.26' y='396.98' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='56.78px' lengthAdjust='spacingAndGlyphs'>Hisp. n = 273</text>
+<text x='178.35' y='376.24' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='35.16px' lengthAdjust='spacingAndGlyphs'>2019-20</text>
+<text x='178.35' y='386.61' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='58.39px' lengthAdjust='spacingAndGlyphs'>Black n = 189</text>
+<text x='178.35' y='396.98' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='56.78px' lengthAdjust='spacingAndGlyphs'>Hisp. n = 251</text>
+<text x='287.44' y='376.24' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='35.16px' lengthAdjust='spacingAndGlyphs'>2020-21</text>
+<text x='287.44' y='386.61' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='58.39px' lengthAdjust='spacingAndGlyphs'>Black n = 158</text>
+<text x='287.44' y='396.98' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='56.78px' lengthAdjust='spacingAndGlyphs'>Hisp. n = 216</text>
+<text x='396.52' y='376.24' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='35.16px' lengthAdjust='spacingAndGlyphs'>2021-22</text>
+<text x='396.52' y='386.61' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='58.39px' lengthAdjust='spacingAndGlyphs'>Black n = 210</text>
+<text x='396.52' y='396.98' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='56.78px' lengthAdjust='spacingAndGlyphs'>Hisp. n = 285</text>
+<text x='505.61' y='376.24' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='35.16px' lengthAdjust='spacingAndGlyphs'>2022-23</text>
+<text x='505.61' y='386.61' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='58.39px' lengthAdjust='spacingAndGlyphs'>Black n = 213</text>
+<text x='505.61' y='396.98' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='56.78px' lengthAdjust='spacingAndGlyphs'>Hisp. n = 302</text>
+<text x='614.70' y='376.24' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='35.16px' lengthAdjust='spacingAndGlyphs'>2023-24</text>
+<text x='614.70' y='386.61' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='58.39px' lengthAdjust='spacingAndGlyphs'>Black n = 215</text>
+<text x='614.70' y='396.98' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='56.78px' lengthAdjust='spacingAndGlyphs'>Hisp. n = 316</text>
+<text transform='translate(18.56,205.18) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='165.05px' lengthAdjust='spacingAndGlyphs'>Risk ratio (log scale; 1 = parity)</text>
+<text x='9.96' y='37.86' style='font-size: 12.00px; font-family: "Arial";' textLength='417.45px' lengthAdjust='spacingAndGlyphs'>Median within-district risk ratio for out-of-school suspension, traditional districts</text>
+<text x='9.96' y='20.27' style='font-size: 14.40px; font-weight: bold; font-family: "Arial";' textLength='641.45px' lengthAdjust='spacingAndGlyphs'>The median Black-White suspension ratio stayed between 2.3 and 2.6 from 2018-19 to 2023-24</text>
+<text x='9.96' y='411.06' style='font-size: 8.50px;fill: #5E5650; font-family: "Arial";' textLength='656.92px' lengthAdjust='spacingAndGlyphs'>Line: median across districts with a reliable ratio (both groups 30+ students, no masked count). Band: middle half of districts (25th to 75th percentile), not a confidence interval.</text>
+<text x='9.96' y='420.24' style='font-size: 8.50px;fill: #5E5650; font-family: "Arial";' textLength='524.69px' lengthAdjust='spacingAndGlyphs'>n = districts with a reliable ratio that year. Source: Texas Education Agency, Discipline Action Group Summary Reports, 2018-19 to 2023-24.</text>
+</g>
+</g>
+</svg>

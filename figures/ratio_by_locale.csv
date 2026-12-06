@@ -1,0 +1,9 @@
+locale_type,median,q1,q3,n_district_years,n_districts,row_label
+Rural,2.1785,1.61075,2.923,250,92,"Rural
+92 districts, 250 district-years"
+Town,2.2445000000000004,1.76675,2.786,272,76,"Town
+76 districts, 272 district-years"
+Suburb,2.388,1.839,3.193,337,71,"Suburb
+71 districts, 337 district-years"
+City,2.807,2.21025,3.6237500000000002,346,68,"City
+68 districts, 346 district-years"
