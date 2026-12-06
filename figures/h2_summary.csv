@@ -1,0 +1,4 @@
+ranking,median_district_enrollment,median_black_enrollment,min_black_enrollment,overlap_with_count_top10,overlap_with_point_top10
+Most Black students suspended (raw count),62024,16267,10901,10,1
+Highest Black/White risk ratio (point estimate),24960.5,2777.5,73,1,10
+Highest lower end of 95% interval,45727.5,6995.5,627,3,7

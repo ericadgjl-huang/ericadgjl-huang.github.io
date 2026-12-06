@@ -1,0 +1,31 @@
+ranking,district,name,enrolled_all,enrolled_Black,students_Black,rrr_black
+Most Black students suspended (raw count),101912,Houston ISD,201447,44025,4638,5.149
+Most Black students suspended (raw count),101907,Cypress-Fairbanks ISD,125990,26949,3074,3.901
+Most Black students suspended (raw count),220905,Fort Worth ISD,79165,16328,2487,4.273
+Most Black students suspended (raw count),123910,Beaumont ISD,18240,10901,2386,3.021
+Most Black students suspended (raw count),101919,Spring ISD,38666,14816,2296,1.688
+Most Black students suspended (raw count),101902,Aldine ISD,64081,14182,2036,1.815
+Most Black students suspended (raw count),079907,Fort Bend ISD,84970,24165,1909,3.076
+Most Black students suspended (raw count),101913,Humble ISD,51200,14072,1581,5.194
+Most Black students suspended (raw count),014906,Killeen ISD,48288,16277,1552,3.104
+Most Black students suspended (raw count),220901,Arlington ISD,59967,16257,1515,3.455
+Highest Black/White risk ratio (point estimate),057922,Coppell ISD,14016,627,19,8.347
+Highest Black/White risk ratio (point estimate),241902,East Bernard ISD,1058,73,11,8.066
+Highest Black/White risk ratio (point estimate),227901,Austin ISD,79075,5149,375,6.225
+Highest Black/White risk ratio (point estimate),019907,Texarkana ISD,8098,3474,365,6.148
+Highest Black/White risk ratio (point estimate),152906,Lubbock-Cooper ISD,8310,234,15,5.764
+Highest Black/White risk ratio (point estimate),061902,Lewisville ISD,51403,6371,218,5.564
+Highest Black/White risk ratio (point estimate),101920,Spring Branch ISD,35905,2081,159,5.477
+Highest Black/White risk ratio (point estimate),057916,Richardson ISD,40255,8882,718,5.397
+Highest Black/White risk ratio (point estimate),146906,Liberty ISD,2657,334,20,5.253
+Highest Black/White risk ratio (point estimate),101913,Humble ISD,51200,14072,1581,5.194
+Highest lower end of 95% interval,227901,Austin ISD,79075,5149,375,6.225
+Highest lower end of 95% interval,101912,Houston ISD,201447,44025,4638,5.149
+Highest lower end of 95% interval,101913,Humble ISD,51200,14072,1581,5.194
+Highest lower end of 95% interval,057916,Richardson ISD,40255,8882,718,5.397
+Highest lower end of 95% interval,019907,Texarkana ISD,8098,3474,365,6.148
+Highest lower end of 95% interval,061902,Lewisville ISD,51403,6371,218,5.564
+Highest lower end of 95% interval,101920,Spring Branch ISD,35905,2081,159,5.477
+Highest lower end of 95% interval,057922,Coppell ISD,14016,627,19,8.347
+Highest lower end of 95% interval,129902,Forney ISD,18585,7620,752,4.937
+Highest lower end of 95% interval,220905,Fort Worth ISD,79165,16328,2487,4.273
