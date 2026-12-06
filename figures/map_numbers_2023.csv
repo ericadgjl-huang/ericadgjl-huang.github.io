@@ -1,0 +1,15 @@
+measure,value
+districts on map,1018
+districts with reliable Black/White ratio,215
+share of reliable districts with ratio >= 2,0.707
+share of mapped Black students in reliable districts,0.875
+share of suspended students in city or suburban districts,0.792
+district with most students suspended,Houston ISD
+students suspended there,10671
+class: Under 0.8 (White students more likely),7
+class: 0.8 to 1.25 (about equal),6
+class: 1.25 to 2,50
+class: 2 to 3,87
+class: 3 to 5,54
+class: 5 or more,11
+class: No reliable ratio (masked or < 30 students),803
