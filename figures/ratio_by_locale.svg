@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='648.00pt' height='324.00pt' viewBox='0 0 648.00 324.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw2NDguMDB8MC4wMHwzMjQuMDA='>
+    <rect x='0.00' y='0.00' width='648.00' height='324.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw2NDguMDB8MC4wMHwzMjQuMDA=)'>
+<rect x='0.00' y='0.00' width='648.00' height='324.00' style='stroke-width: 1.16; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpMTM1LjUxfDY0Mi4wMnw0Mi4zOHwyNjYuNjE='>
+    <rect x='135.51' y='42.38' width='506.51' height='224.23' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTM1LjUxfDY0Mi4wMnw0Mi4zOHwyNjYuNjE=)'>
+<polyline points='188.68,266.61 188.68,42.38 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='304.68,266.61 304.68,42.38 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='386.99,266.61 386.99,42.38 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='503.00,266.61 503.00,42.38 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='585.30,266.61 585.30,42.38 ' style='stroke-width: 1.16; stroke: #EBEBEB; stroke-linecap: butt;' />
+<line x1='188.68' y1='266.61' x2='188.68' y2='42.38' style='stroke-width: 1.16; stroke: #5E5650; stroke-dasharray: 6.21,6.21; stroke-linecap: butt;' />
+<line x1='325.07' y1='234.58' x2='495.56' y2='234.58' style='stroke-width: 4.69; stroke: #F0C3A6; stroke-linecap: butt;' />
+<line x1='351.51' y1='181.19' x2='481.82' y2='181.19' style='stroke-width: 4.69; stroke: #F0C3A6; stroke-linecap: butt;' />
+<line x1='362.98' y1='127.80' x2='520.83' y2='127.80' style='stroke-width: 4.69; stroke: #F0C3A6; stroke-linecap: butt;' />
+<line x1='415.59' y1='74.41' x2='557.04' y2='74.41' style='stroke-width: 4.69; stroke: #F0C3A6; stroke-linecap: butt;' />
+<circle cx='411.45' cy='234.58' r='4.23' style='stroke-width: 0.77; stroke: #C8551E; fill: #C8551E;' />
+<circle cx='419.99' cy='181.19' r='4.23' style='stroke-width: 0.77; stroke: #C8551E; fill: #C8551E;' />
+<circle cx='437.72' cy='127.80' r='4.23' style='stroke-width: 0.77; stroke: #C8551E; fill: #C8551E;' />
+<circle cx='483.97' cy='74.41' r='4.23' style='stroke-width: 0.77; stroke: #C8551E; fill: #C8551E;' />
+<text x='411.45' y='226.07' text-anchor='middle' style='font-size: 10.81px; font-family: "Arial";' textLength='26.41px' lengthAdjust='spacingAndGlyphs'>2.18x</text>
+<text x='419.99' y='172.68' text-anchor='middle' style='font-size: 10.81px; font-family: "Arial";' textLength='26.41px' lengthAdjust='spacingAndGlyphs'>2.24x</text>
+<text x='437.72' y='119.29' text-anchor='middle' style='font-size: 10.81px; font-family: "Arial";' textLength='26.41px' lengthAdjust='spacingAndGlyphs'>2.39x</text>
+<text x='483.97' y='65.90' text-anchor='middle' style='font-size: 10.81px; font-family: "Arial";' textLength='26.41px' lengthAdjust='spacingAndGlyphs'>2.81x</text>
+</g>
+<g clip-path='url(#cpMC4wMHw2NDguMDB8MC4wMHwzMjQuMDA=)'>
+<text x='130.13' y='232.83' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='22.89px' lengthAdjust='spacingAndGlyphs'>Rural</text>
+<text x='130.13' y='243.20' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='124.16px' lengthAdjust='spacingAndGlyphs'>92 districts, 250 district-years</text>
+<text x='130.13' y='179.44' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='22.38px' lengthAdjust='spacingAndGlyphs'>Town</text>
+<text x='130.13' y='189.81' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='124.16px' lengthAdjust='spacingAndGlyphs'>76 districts, 272 district-years</text>
+<text x='130.13' y='126.05' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='30.91px' lengthAdjust='spacingAndGlyphs'>Suburb</text>
+<text x='130.13' y='136.42' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='124.16px' lengthAdjust='spacingAndGlyphs'>71 districts, 337 district-years</text>
+<text x='130.13' y='72.66' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='16.52px' lengthAdjust='spacingAndGlyphs'>City</text>
+<text x='130.13' y='83.03' text-anchor='end' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='124.16px' lengthAdjust='spacingAndGlyphs'>68 districts, 346 district-years</text>
+<text x='188.68' y='278.86' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='18.12px' lengthAdjust='spacingAndGlyphs'>1.0x</text>
+<text x='304.68' y='278.86' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='18.12px' lengthAdjust='spacingAndGlyphs'>1.5x</text>
+<text x='386.99' y='278.86' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='18.12px' lengthAdjust='spacingAndGlyphs'>2.0x</text>
+<text x='503.00' y='278.86' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='18.12px' lengthAdjust='spacingAndGlyphs'>3.0x</text>
+<text x='585.30' y='278.86' text-anchor='middle' style='font-size: 9.60px;fill: #4D4D4D; font-family: "Arial";' textLength='18.12px' lengthAdjust='spacingAndGlyphs'>4.0x</text>
+<text x='388.77' y='292.46' text-anchor='middle' style='font-size: 12.00px; font-family: "Arial";' textLength='165.05px' lengthAdjust='spacingAndGlyphs'>Risk ratio (log scale; 1 = parity)</text>
+<text x='5.98' y='33.88' style='font-size: 12.00px; font-family: "Arial";' textLength='519.48px' lengthAdjust='spacingAndGlyphs'>Black/White risk ratio for out-of-school suspension, traditional districts, 2018-19 to 2023-24 pooled</text>
+<text x='5.98' y='16.28' style='font-size: 14.40px; font-weight: bold; font-family: "Arial";' textLength='458.28px' lengthAdjust='spacingAndGlyphs'>The median Black-White suspension ratio is largest in city districts</text>
+<text x='5.98' y='307.05' style='font-size: 8.50px;fill: #5E5650; font-family: "Arial";' textLength='512.41px' lengthAdjust='spacingAndGlyphs'>Dot: median across district-years with a reliable ratio. Bar: middle half of district-years (25th to 75th percentile), not a confidence interval.</text>
+<text x='5.98' y='316.23' style='font-size: 8.50px;fill: #5E5650; font-family: "Arial";' textLength='486.66px' lengthAdjust='spacingAndGlyphs'>Locale: NCES EDGE 2023-24. Source: Texas Education Agency, Discipline Action Group Summary Reports, 2018-19 to 2023-24.</text>
+</g>
+</g>
+</svg>
