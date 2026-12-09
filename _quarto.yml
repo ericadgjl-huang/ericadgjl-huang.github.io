@@ -4,6 +4,7 @@ project:
   render:
     - "*.qmd"
     - "!dashboard/"   # the Shiny dashboard is deployed to Posit Connect Cloud, not rendered here
+    - "!final_dashboard/"   # final team dashboard, also deployed to Posit Connect Cloud
 
 website:
   title: "Huang, SHAO-KANG(Eric)"

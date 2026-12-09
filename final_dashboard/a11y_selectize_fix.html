@@ -1,0 +1,19 @@
+<script>
+/* Accessibility fix: give each selectize search box the same accessible
+   name as its visible label (axe rule "label"). */
+document.addEventListener('DOMContentLoaded', function () {
+  function fix() {
+    document.querySelectorAll('.selectize-control').forEach(function (c) {
+      var inp = c.querySelector('.selectize-input input');
+      if (!inp || inp.hasAttribute('aria-labelledby')) return;
+      var g = c.closest('.form-group, .shiny-input-container');
+      var lab = g ? g.querySelector('label') : null;
+      if (!lab) return;
+      if (!lab.id) lab.id = 'lbl-' + Math.random().toString(36).slice(2, 9);
+      inp.setAttribute('aria-labelledby', lab.id);
+    });
+  }
+  new MutationObserver(fix).observe(document.body, { childList: true, subtree: true });
+  fix();
+});
+</script>

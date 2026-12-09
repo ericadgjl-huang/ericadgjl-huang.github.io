@@ -1,0 +1,1146 @@
+
+---
+title: "Unequal Discipline"
+subtitle: "Racial Disparities in Texas K-12 Public Schools"
+format:
+  dashboard:
+    theme: cosmo
+    include-in-header:
+      - dashboard_styles.html
+      - a11y_selectize_fix.html
+    orientation: rows
+    scrolling: true
+server: shiny
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| context: setup
+
+library(shiny)
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(scales)
+library(DT)
+
+# Import analytical datasets
+
+district_year <- read_csv(
+  "data/tea_district_year.csv",
+  col_types = cols(district = col_character()),
+  show_col_types = FALSE
+) |>
+  filter(action %in% c("ISS", "OSS", "DAEP"))
+
+estimates <- read_csv(
+  "data/h1_estimates.csv",
+  show_col_types = FALSE
+)
+
+simulations <- read_csv(
+  "data/h1_simulated_rr.csv",
+  show_col_types = FALSE
+)
+
+# Dashboard settings
+
+navy <- "#243B55"
+
+groups <- c("Black", "Hispanic", "White")
+
+district_choices <- district_year |>
+  filter(!is.na(district), !is.na(distname)) |>
+  distinct(district, distname) |>
+  arrange(distname, district) |>
+  distinct(district, .keep_all = TRUE)
+
+# Image display function
+
+figure_img <- function(file, alt, max_width = "950px") {
+  tags$img(
+    src = paste0("images/", file),
+    alt = alt,
+    style = paste(
+      "display:block;",
+      "width:100%;",
+      paste0("max-width:", max_width, ";"),
+      "height:auto;",
+      "margin:0 auto;"
+    )
+  )
+}
+
+# Section heading function
+
+section_title <- function(x) {
+  tags$h2(
+    x,
+    style = paste(
+      "font-size:1.15rem;",
+      "margin:1rem 0 .75rem;",
+      "color:#243B55;"
+    )
+  )
+}
+```
+
+# Overview
+
+## Row {.flow}
+
+```{r}
+#| title: "About the Project and Key Findings"
+
+tagList(
+  tags$h1(
+    "Unequal Discipline: Project Overview",
+    class = "visually-hidden accessible-page-heading"
+  ),
+
+
+  tags$p(
+    "This dashboard examines racial and ethnic disparities in selected exclusionary disciplinary actions across Texas public school districts from 2018-19 to 2023-24."
+  ),
+
+  tags$ul(
+    tags$li("In-school suspension (ISS)"),
+    tags$li("Out-of-school suspension (OSS)"),
+    tags$li(
+      "Disciplinary Alternative Education Program (DAEP) placements"
+    )
+  ),
+
+  tags$p(
+    tags$strong("Scope: "),
+    "DAEP includes both mandatory and discretionary placements."
+  ),
+
+  tags$p(
+    "The dashboard presents enrollment-standardized discipline rates, relative risk ratios, adjusted estimates and uncertainty intervals."
+  ),
+
+  section_title("Key Statistical Findings"),
+
+  tags$p(
+    "The largest adjusted Black-White disparity among the three actions is for OSS (RR = 2.81 at median district economic disadvantage). These associations do not establish causation."
+  ),
+
+  figure_img(
+    "08_confidence_intervals.png",
+    "Adjusted risk ratios with 95 percent confidence intervals for Black and Hispanic students relative to White students across ISS, OSS and DAEP."
+  ),
+
+  tags$p(
+    "Exact model estimates are available on the Model Findings page."
+  )
+)
+```
+
+# District Explorer
+
+## Filters {.sidebar}
+
+```{r}
+tagList(
+
+  selectInput(
+    "district",
+    "School district",
+    choices = setNames(
+      district_choices$district,
+      paste0(
+        district_choices$distname,
+        " (",
+        district_choices$district,
+        ")"
+      )
+    ),
+    selected = "101912"
+  ),
+
+  selectInput(
+    "year",
+    "Academic year",
+    choices = sort(unique(district_year$school_year)),
+    selected = "2023-24"
+  ),
+
+  selectInput(
+    "action",
+    "Disciplinary action",
+    choices = c(
+      "In-school suspension" = "ISS",
+      "Out-of-school suspension" = "OSS",
+      "DAEP placement" = "DAEP"
+    ),
+    selected = "OSS"
+  ),
+
+  checkboxGroupInput(
+    "groups",
+    "Racial groups",
+    choices = groups,
+    selected = groups
+  ),
+
+  tags$p(
+    tags$strong("Reference group: "),
+    "White students, even when hidden from the chart."
+  ),
+
+  tags$p(
+    tags$strong("Note: "),
+    "DAEP includes mandatory and discretionary placements."
+  )
+)
+```
+
+## Row {.flow}
+
+```{r}
+#| title: "District Comparisons"
+
+tagList(
+  tags$h1(
+    "District Explorer",
+    class = "visually-hidden accessible-page-heading"
+  ),
+
+
+  # Two side-by-side charts
+
+  fluidRow(
+
+    column(
+      6,
+
+      section_title("Discipline Rates"),
+
+      plotOutput(
+        "district_rates",
+        height = "360px"
+      )
+    ),
+
+    column(
+      6,
+
+      section_title("Relative Risk Ratios"),
+
+      plotOutput(
+        "district_rr",
+        height = "360px"
+      )
+    )
+  ),
+
+  tags$hr(),
+
+  # Full-width data table
+
+  section_title("District Data and Reliability"),
+
+  DT::DTOutput("district_table"),
+
+  tags$div(
+    role = "status",
+    style = "margin:1rem 0;",
+    textOutput("district_warning")
+  ),
+
+  tags$hr(),
+
+  # Interpretation section
+
+  section_title("Interpretation"),
+
+  tags$p(
+    "Discipline rates are the percentage of enrolled students experiencing the selected action. A relative risk ratio above 1 indicates higher observed risk than White students."
+  ),
+
+  tags$p(
+    "District ratios are descriptive, not adjusted model estimates. Missing or suppressed observations are not treated as zero; ratios flagged as unreliable are not plotted. Axes may rescale with selections."
+  )
+)
+```
+
+# Model Findings
+
+## Row {.flow}
+
+```{r}
+#| title: "Adjusted and Unadjusted Estimates"
+
+tagList(
+  tags$h1(
+    "Model Findings",
+    class = "visually-hidden accessible-page-heading"
+  ),
+
+
+  figure_img(
+    "07_adjusted_vs_unadjusted.png",
+    "Dumbbell plot comparing adjusted and unadjusted risk ratios across the three disciplinary actions."
+  ),
+
+  tags$p(
+    "Adjustment changes the estimates in different directions. Adjusted estimates are evaluated at median district economic disadvantage."
+  ),
+
+  tags$hr(),
+
+  section_title("Statistical Uncertainty"),
+
+  figure_img(
+    "08_confidence_intervals.png",
+    "Forest plot of adjusted risk ratios and 95 percent confidence intervals; all six intervals exclude one."
+  ),
+
+  section_title("Numerical Model Estimates"),
+
+  DT::DTOutput("model_table"),
+
+  tags$p(
+    "These are pooled model results across district-years, not estimates for a selected district. DAEP includes mandatory and discretionary placements."
+  )
+)
+```
+
+# Where and When
+
+## Row {.flow}
+
+```{r}
+#| title: "Spatial and Temporal Patterns"
+
+tagList(
+  tags$h1(
+    "Where and When",
+    class = "visually-hidden accessible-page-heading"
+  ),
+
+  section_title("Where the Black-White gap is largest"),
+
+  figure_img(
+    "12_map_risk_ratio.png",
+    "Map of Texas school districts shaded by the Black-White risk ratio for out-of-school suspension in 2023-24. In 71 percent of the 215 districts with a reliable ratio, Black students were at least twice as likely as White students to be suspended; districts without a reliable ratio are grey.",
+    max_width = "720px"
+  ),
+
+  tags$p(
+    "215 districts have a reliable Black-White ratio in 2023-24 (both groups 30 or more students, no masked count). In 71 percent of them, Black students were at least twice as likely as White students to receive an out-of-school suspension. Grey districts are masked or too small, not zero."
+  ),
+
+  tags$hr(),
+
+  section_title("Where most suspended students are"),
+
+  figure_img(
+    "13_map_counts.png",
+    "Proportional symbol map of students with at least one out-of-school suspension in 2023-24. Circles are largest around Houston, Dallas-Fort Worth and San Antonio; Houston ISD alone suspended 10,671 students.",
+    max_width = "720px"
+  ),
+
+  tags$p(
+    "Counts show where most suspended students are: 79 percent attend city or suburban districts. The risk ratio map above shows where the gap is. Both views are needed."
+  ),
+
+  tags$hr(),
+
+  section_title("Did the gap change over time?"),
+
+  figure_img(
+    "10_trend_by_year.png",
+    "Line chart of the median within-district Black-White and Hispanic-White risk ratios for out-of-school suspension from 2018-19 to 2023-24. The Black-White median stays between 2.3 and 2.6 in every year, including the COVID years; the Hispanic-White median stays near 1.1."
+  ),
+
+  tags$p(
+    "The median Black-White ratio stayed between 2.3 and 2.6 in every year, before, during and after COVID. The shaded band shows the middle half of districts, not a confidence interval."
+  ),
+
+  tags$hr(),
+
+  section_title("City, suburb, town and rural districts"),
+
+  figure_img(
+    "11_ratio_by_locale.png",
+    "Dot plot of the median Black-White risk ratio for out-of-school suspension by locale, 2018-19 to 2023-24 pooled: city 2.81, suburb 2.39, town 2.24, rural 2.18."
+  ),
+
+  tags$p(
+    "The median Black-White ratio is largest in city districts (2.81) and smallest in rural districts (2.18), but it is above 2 in every type of district."
+  ),
+
+  tags$p(
+    "Spatial and longitudinal analysis: Member 2. Source: Texas Education Agency, Discipline Action Group Summary Reports, 2018-19 to 2023-24; NCES EDGE School District Characteristics 2023-24."
+  )
+)
+```
+
+# Economic Disadvantage
+
+## Row {.flow}
+
+```{r}
+#| title: "Economic Disadvantage and Relative Risk"
+
+tagList(
+  tags$h1(
+    "Economic Disadvantage",
+    class = "visually-hidden accessible-page-heading"
+  ),
+
+
+  figure_img(
+    "09_economic_disadvantage.png",
+    "Simulated median relative risk ratios and uncertainty bands across district economic disadvantage from 20 to 90 percent, for ISS, OSS and DAEP."
+  ),
+
+  section_title("Interpretation"),
+
+  tags$p(
+    "The Hispanic-White ratios narrow clearly as district economic disadvantage increases. The Black-White ratios decline only slightly and stay near or above 2 across the whole range; for OSS and DAEP this decline is not statistically clear. This does not mean that absolute disciplinary risk decreases or that poverty causes the change."
+  ),
+
+  tags$p(
+    "Economic disadvantage is a district-level measure. Shaded bands represent uncertainty in the simulated estimates."
+  ),
+
+  section_title("Numerical Simulation Results"),
+
+  DT::DTOutput("simulation_table")
+)
+```
+
+# Visual Perception
+
+## Row {.flow}
+
+```{r}
+#| title: "Why Denominators Matter"
+
+tagList(
+  tags$h1(
+    "Visual Perception",
+    class = "visually-hidden accessible-page-heading"
+  ),
+
+
+  fluidRow(
+
+    column(
+      6,
+
+      section_title("Raw Disciplinary Counts"),
+
+      figure_img(
+        "03_matched_counts.png",
+        "Hispanic students have the largest raw OSS count in the 262 matched districts."
+      )
+    ),
+
+    column(
+      6,
+
+      section_title("Enrollment-Standardized Rates"),
+
+      figure_img(
+        "04_matched_rates.png",
+        "Black students have the highest OSS rate, 9.47 percent, in the same 262 districts."
+      )
+    )
+  ),
+
+  section_title("Interpretation"),
+
+  tags$p(
+    "Among 262 districts with valid observations for all three groups in 2023-24, Hispanic students have the largest raw count, but Black students have the highest enrollment-standardized OSS rate. This demonstrates denominator neglect."
+  ),
+
+  tags$p(
+    "The common district sample improves comparability but is not representative of all Texas districts by design."
+  ),
+
+  tags$table(
+
+    class = "table table-striped",
+
+    tags$caption(
+      "Matched district comparison, OSS, 2023-24"
+    ),
+
+    tags$thead(
+
+      tags$tr(
+        tags$th("Group", scope = "col"),
+        tags$th("Students suspended", scope = "col"),
+        tags$th("Enrollment", scope = "col"),
+        tags$th("Rate", scope = "col")
+      )
+    ),
+
+    tags$tbody(
+
+      tags$tr(
+        tags$th("Black", scope = "row"),
+        tags$td("66,729"),
+        tags$td("704,619"),
+        tags$td("9.47%")
+      ),
+
+      tags$tr(
+        tags$th("Hispanic", scope = "row"),
+        tags$td("103,693"),
+        tags$td("2,329,119"),
+        tags$td("4.45%")
+      ),
+
+      tags$tr(
+        tags$th("White", scope = "row"),
+        tags$td("26,838"),
+        tags$td("965,564"),
+        tags$td("2.78%")
+      )
+    )
+  )
+)
+```
+
+## Row {.flow}
+
+```{r}
+#| title: "Which Districts Look Worst? (H2a and H2b)"
+
+tagList(
+  section_title("Counts versus risk ratios (H2a)"),
+
+  figure_img(
+    "14_h2a_counts_vs_rates.png",
+    "Scatter plot of Black-White risk ratios against Black enrollment for districts with a reliable ratio, OSS 2023-24. The ten districts with the most suspended Black students are all large districts, while the ten highest risk ratios are spread across smaller districts; only Humble ISD is in both top-ten lists."
+  ),
+
+  tags$p(
+    "Ranking districts by raw counts and by risk ratios gives almost completely different top-ten lists: only one district appears in both. Counts mostly reflect district size."
+  ),
+
+  tags$hr(),
+
+  section_title("Point estimates versus intervals (H2b)"),
+
+  figure_img(
+    "15_h2b_intervals.png",
+    "Interval plot of the 15 highest Black-White risk ratios for OSS in 2023-24 with 95 percent intervals. Small districts such as East Bernard ISD with 73 Black students have very wide intervals; three of the ten highest point estimates drop out of the top ten when districts are ranked by the lower end of the interval."
+  ),
+
+  tags$p(
+    "Ranking by point estimates puts East Bernard ISD, with only 73 Black students, second. Ranking by the lower end of the 95 percent interval removes three small districts from the top ten. Analysis: Member 2."
+  )
+)
+```
+
+# Methodology
+
+## Row {.flow}
+
+```{r}
+#| title: "Data, Methods and Limitations"
+
+tagList(
+  tags$h1(
+    "Methodology",
+    class = "visually-hidden accessible-page-heading"
+  ),
+
+
+  section_title("Data and Measures"),
+
+  tags$p(
+    "Source: Texas Education Agency Discipline Action Group Summary Reports; analytical datasets prepared by Member 1. Study period: 2018-19 to 2023-24. Selected groups: Black, Hispanic and White students. Selected actions: ISS, OSS and DAEP."
+  ),
+
+  tags$p(
+    "Discipline rate = 100 x students disciplined / students enrolled."
+  ),
+
+  tags$p(
+    "Relative risk ratio = group-specific discipline rate / White student discipline rate."
+  ),
+
+  tags$p(
+    "Adjusted results use the project's fixed-effects Poisson regression models; model estimates are separate from district-level descriptive comparisons."
+  ),
+
+  section_title("Visualization Principles"),
+
+  tags$ul(
+
+    tags$li(
+      "Cleveland and McGill: position along common scales."
+    ),
+
+    tags$li(
+      "Tufte: reduce unnecessary visual clutter."
+    ),
+
+    tags$li(
+      "Cairo: denominator awareness and truthful communication."
+    ),
+
+    tags$li(
+      "Hullman: communicate statistical uncertainty."
+    ),
+
+    tags$li(
+      "Wickham: reproducible grammar of graphics."
+    )
+  ),
+
+  section_title("Research Limitations"),
+
+  tags$ul(
+
+    tags$li(
+      "Suppressed and missing observations limit coverage; unreliable risk ratios are withheld."
+    ),
+
+    tags$li(
+      "DAEP includes mandatory and discretionary placements; these cannot be separated in the current analytical data."
+    ),
+
+    tags$li(
+      "Economic disadvantage is measured at district level."
+    ),
+
+    tags$li(
+      "Associations do not establish causation or discriminatory intent."
+    ),
+
+    tags$li(
+      "Dallas ISD reports zero suspensions from 2021-22 onward. This is not a data error: the district replaced most in-school and out-of-school suspensions with campus Reset Centers in 2021-22, so its later ratios cannot be computed."
+    )
+  ),
+
+  section_title("Project Integration"),
+
+  tags$p(
+    "Spatial and longitudinal outputs (maps, trend by year, ratio by locale) and the H2a/H2b display comparisons are from Member 2; the data cleaning and fixed-effects models are from Member 1. Code: github.com/ericadgjl-huang/ericadgjl-huang.github.io (scripts/tea)."
+  )
+)
+```
+
+```{r}
+#| context: server
+
+# ==========================================
+# INTERACTIVE DISTRICT EXPLORER
+# ==========================================
+
+# Select the corresponding district record
+
+selected_record <- reactive({
+
+  req(
+    input$district,
+    input$year,
+    input$action
+  )
+
+  d <- district_year |>
+    filter(
+      district == input$district,
+      school_year == input$year,
+      action == input$action
+    )
+
+  validate(
+    need(
+      nrow(d) == 1,
+      "No unique record is available for this selection."
+    )
+  )
+
+  d
+})
+
+# Prepare reactive district data
+
+explorer_data <- reactive({
+
+  d <- selected_record()
+
+  validate(
+    need(
+      length(input$groups) > 0,
+      "Select at least one racial group."
+    )
+  )
+
+  reference_valid <-
+    is.finite(d$risk_white) &&
+    d$risk_white > 0
+
+  tibble(
+
+    group = groups,
+
+    rate = c(
+      d$risk_black,
+      d$risk_hispanic,
+      d$risk_white
+    ),
+
+    rr = c(
+      d$rrr_black,
+      d$rrr_hispanic,
+      if (reference_valid) 1 else NA_real_
+    ),
+
+    reliable = c(
+      isTRUE(as.logical(d$rrr_black_reliable)),
+      isTRUE(as.logical(d$rrr_hispanic_reliable)),
+      reference_valid
+    )
+
+  ) |>
+
+    mutate(
+
+      rate = if_else(
+        is.finite(rate) & rate >= 0,
+        rate,
+        NA_real_
+      ),
+
+      rr = if_else(
+        reliable &
+          reference_valid &
+          is.finite(rr) &
+          rr >= 0,
+        rr,
+        NA_real_
+      ),
+
+      group = factor(
+        group,
+        levels = rev(groups)
+      )
+    ) |>
+
+    filter(group %in% input$groups)
+})
+
+# ==========================================
+# VISUALIZATION THEME
+# ==========================================
+
+explorer_theme <- theme_minimal(
+  base_size = 13
+) +
+
+  theme(
+
+    panel.grid.major.y = element_blank(),
+
+    panel.grid.minor = element_blank(),
+
+    plot.title = element_text(
+      face = "bold"
+    ),
+
+    plot.caption = element_text(
+      hjust = 0,
+      size = 9
+    )
+  )
+
+# ==========================================
+# REUSABLE DOT PLOT FUNCTION
+# ==========================================
+
+make_dot_plot <- function(d, ratio = FALSE) {
+
+  d$value <- if (ratio) d$rr else d$rate
+
+  validate(
+
+    need(
+
+      any(is.finite(d$value)),
+
+      if (ratio) {
+        "Reliable risk ratios are unavailable."
+      } else {
+        "Discipline rates are unavailable."
+      }
+    )
+  )
+
+  p <- ggplot(
+    d,
+    aes(x = value, y = group)
+  )
+
+  # Add equal-risk reference line
+
+  if (ratio) {
+
+    p <- p +
+
+      geom_vline(
+        xintercept = 1,
+        linetype = "dashed",
+        color = "grey50"
+      )
+  }
+
+  # Create dot plot
+
+  p +
+
+    geom_point(
+
+      data = filter(
+        d,
+        is.finite(value)
+      ),
+
+      color = navy,
+
+      size = 4
+    ) +
+
+    geom_text(
+
+      data = filter(
+        d,
+        is.finite(value)
+      ),
+
+      aes(
+        label = if (ratio) {
+          sprintf("%.2fx", value)
+        } else {
+          sprintf("%.2f%%", value)
+        }
+      ),
+
+      hjust = -0.25,
+
+      size = 4
+    ) +
+
+    geom_text(
+
+      data = filter(
+        d,
+        !is.finite(value)
+      ),
+
+      aes(
+        x = 0,
+        label = "Unavailable"
+      ),
+
+      hjust = 0,
+
+      color = "grey40",
+
+      size = 3.5
+    ) +
+
+    scale_x_continuous(
+
+      limits = c(0, NA),
+
+      labels = if (ratio) {
+        scales::label_number()
+      } else {
+        scales::label_number(suffix = "%")
+      },
+
+      expand = expansion(
+        mult = c(0.02, 0.30),
+        add = c(0, 0.25)
+      )
+    ) +
+
+    labs(
+
+      title = if (ratio) {
+        "Relative Risk"
+      } else {
+        "Discipline Rates"
+      },
+
+      subtitle = paste(
+        selected_record()$distname,
+        input$action,
+        input$year,
+        sep = " | "
+      ),
+
+      x = if (ratio) {
+        "Relative risk ratio (White = 1)"
+      } else {
+        "Students disciplined (%)"
+      },
+
+      y = NULL,
+
+      caption = if (ratio) {
+        "Dashed line: equal risk. Descriptive ratios."
+      } else {
+        "Source: Texas Education Agency."
+      }
+
+    ) +
+
+    explorer_theme
+}
+
+# ==========================================
+# INTERACTIVE DISCIPLINE RATE CHART
+# ==========================================
+
+output$district_rates <- renderPlot(
+
+  {
+    make_dot_plot(explorer_data())
+  },
+
+  alt = paste(
+    "Dot plot of selected racial discipline rates;",
+    "exact values are in the district table."
+  )
+)
+
+# ==========================================
+# INTERACTIVE RISK RATIO CHART
+# ==========================================
+
+output$district_rr <- renderPlot(
+
+  {
+    make_dot_plot(
+      explorer_data(),
+      TRUE
+    )
+  },
+
+  alt = paste(
+    "Dot plot of relative risk compared with White students;",
+    "exact values are in the district table."
+  )
+)
+
+# ==========================================
+# INTERACTIVE DISTRICT DATA TABLE
+# ==========================================
+
+output$district_table <- DT::renderDT({
+
+  d <- explorer_data() |>
+
+    arrange(desc(group)) |>
+
+    transmute(
+
+      `Racial group` = as.character(group),
+
+      `Discipline rate (%)` = if_else(
+        is.na(rate),
+        "Unavailable",
+        sprintf("%.2f", rate)
+      ),
+
+      `Relative risk ratio` = if_else(
+        is.na(rr),
+        "Unavailable",
+        sprintf("%.2f", rr)
+      ),
+
+      `Ratio status` = if_else(
+        is.na(rr),
+        "Unavailable or unreliable",
+        "Available"
+      )
+    )
+
+  DT::datatable(
+
+    d,
+
+    rownames = FALSE,
+
+    options = list(
+      dom = "t",
+      paging = FALSE,
+      ordering = FALSE,
+      scrollX = FALSE
+    )
+  )
+})
+
+# ==========================================
+# DATA QUALITY WARNINGS
+# ==========================================
+
+output$district_warning <- renderText({
+
+  d <- selected_record()
+
+  notes <- character()
+
+  # Dallas ISD data quality warning
+
+  if (
+
+    isTRUE(d$distname == "DALLAS ISD") &&
+
+    input$year %in% c("2021-22", "2022-23", "2023-24") &&
+
+    input$action %in% c("ISS", "OSS")
+
+  ) {
+
+    notes <- c(
+
+      notes,
+
+      paste(
+        "Note: Dallas ISD replaced most suspensions with",
+        "campus Reset Centers in 2021-22, so it reports",
+        "zero suspensions from that year onward."
+      )
+    )
+  }
+
+  # All-zero rates warning
+
+  if (
+
+    all(
+      c(
+        d$risk_black,
+        d$risk_hispanic,
+        d$risk_white
+      ) == 0,
+      na.rm = FALSE
+    ) %in% TRUE
+
+  ) {
+
+    notes <- c(
+
+      notes,
+
+      paste(
+        "All three reported rates are zero;",
+        "verify against the original source."
+      )
+    )
+  }
+
+  # Unreliable risk ratios warning
+
+  if (any(is.na(explorer_data()$rr))) {
+
+    notes <- c(
+
+      notes,
+
+      paste(
+        "Some ratios are unavailable or",
+        "flagged as unreliable."
+      )
+    )
+  }
+
+  paste(
+
+    c(
+      notes,
+      "Source: TEA district-level analytical dataset."
+    ),
+
+    collapse = " "
+  )
+})
+
+# ==========================================
+# MODEL FINDINGS DATA TABLE
+# ==========================================
+
+output$model_table <- DT::renderDT({
+
+  d <- estimates |>
+
+    transmute(
+
+      Action = action,
+
+      Group = group,
+
+      Unadjusted = round(rr_naive, 2),
+
+      Adjusted = round(rr, 2),
+
+      `95% CI lower` = round(rr_low, 2),
+
+      `95% CI upper` = round(rr_high, 2)
+    )
+
+  DT::datatable(
+
+    d,
+
+    rownames = FALSE,
+
+    options = list(
+      dom = "t",
+      paging = FALSE,
+      scrollX = FALSE
+    )
+  )
+})
+
+# ==========================================
+# ECONOMIC DISADVANTAGE DATA TABLE
+# ==========================================
+
+output$simulation_table <- DT::renderDT({
+
+  d <- simulations |>
+
+    transmute(
+
+      Action = action,
+
+      Group = group,
+
+      `Economic disadvantage (%)` = pct_econ_dis,
+
+      Median = round(median, 3),
+
+      Lower = round(low, 3),
+
+      Upper = round(high, 3)
+    )
+
+  DT::datatable(
+
+    d,
+
+    rownames = FALSE,
+
+    options = list(
+      pageLength = 10,
+      scrollX = FALSE
+    )
+  )
+})
+```

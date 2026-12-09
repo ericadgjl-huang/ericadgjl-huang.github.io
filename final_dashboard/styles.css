@@ -1,0 +1,324 @@
+/* ==========================================
+   UNEQUAL DISCIPLINE
+   Member 3 - Dashboard Visual Design
+   Winter Navy Theme
+   ========================================== */
+
+:root {
+  --winter-navy: #243B55;
+  --dark-navy: #182B40;
+  --light-blue: #E8EFF6;
+  --background: #F2F5F9;
+  --white: #FFFFFF;
+  --text-dark: #243447;
+  --text-muted: #526174;
+  --border: #DCE3EB;
+}
+
+/* General appearance */
+
+body {
+  background-color: var(--background);
+  color: var(--text-dark);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Navigation bar */
+
+.navbar {
+  background-color: var(--winter-navy) !important;
+  border-bottom: 3px solid var(--dark-navy);
+  padding: 12px 18px;
+}
+
+.navbar-brand,
+.navbar-title {
+  color: #FFFFFF !important;
+  font-weight: 700;
+  font-size: 21px;
+}
+
+.navbar .navbar-nav .nav-link {
+  color: #E5EDF6 !important;
+  padding: 10px 14px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+  background-color: #36536F;
+  color: #FFFFFF !important;
+}
+
+.navbar .nav-link.active {
+  background-color: #FFFFFF !important;
+  color: var(--winter-navy) !important;
+  font-weight: 700;
+}
+
+.navbar .navbar-text,
+.navbar .subtitle {
+  color: #D8E4F0 !important;
+}
+
+/* Dashboard cards */
+
+.card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(36, 59, 85, 0.06);
+}
+
+.card-header {
+  background-color: var(--light-blue);
+  color: var(--winter-navy);
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 18px;
+}
+
+.card-body {
+  padding: 22px;
+  min-width: 0;
+}
+
+/* Section headings */
+
+h1, h2, h3, h4 {
+  color: var(--winter-navy);
+  font-weight: 700;
+}
+
+h3 {
+  margin-top: 22px;
+  margin-bottom: 14px;
+}
+
+/* Sidebar */
+
+.sidebar {
+  background-color: #EAF0F6 !important;
+  border-right: 1px solid var(--border);
+  padding: 18px;
+}
+
+.sidebar label,
+.control-label {
+  color: var(--winter-navy);
+  font-weight: 600;
+}
+
+.sidebar p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Dropdown controls */
+
+.form-control,
+.form-select,
+.selectize-input {
+  background-color: #FFFFFF;
+  border: 1px solid #AAB8C8;
+  border-radius: 6px;
+  color: var(--text-dark);
+}
+
+.form-control:focus,
+.form-select:focus,
+.selectize-input.focus {
+  border-color: var(--winter-navy);
+  box-shadow: 0 0 0 3px rgba(36, 59, 85, 0.15);
+}
+
+/* Checkbox controls */
+
+input[type="checkbox"] {
+  accent-color: var(--winter-navy);
+}
+
+/* Keyboard accessibility */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #527CA6;
+  outline-offset: 3px;
+}
+
+/* District Explorer chart arrangement */
+
+.row:has(#district_rates):has(#district_rr)
+:not(.unused-layout-placeholder) {
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+
+  .row:has(#district_rates):has(#district_rr) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    margin: 0;
+  }
+
+  .row:has(#district_rates):has(#district_rr)
+  > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    padding: 0;
+  }
+}
+
+/* Plot sizing */
+
+.shiny-plot-output {
+  width: 100% !important;
+  min-width: 0;
+}
+
+.shiny-plot-output img {
+  max-width: 100%;
+}
+
+/* Data tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+table thead th {
+  background-color: var(--winter-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 12px;
+}
+
+table tbody td,
+table tbody th {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #F4F7FA;
+}
+
+.dataTables_wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Data quality warning */
+
+#district_warning {
+  background-color: var(--light-blue);
+  border-left: 4px solid var(--winter-navy);
+  border-radius: 4px;
+  padding: 14px;
+  margin-top: 16px;
+  color: var(--text-dark);
+  font-size: 14px;
+}
+
+/* Images */
+
+.card-body img {
+  max-width: 100%;
+}
+
+/* Horizontal separators */
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+  opacity: 1;
+}
+
+/* Responsive design */
+
+@media (max-width: 991px) {
+
+  .row:has(#district_rates):has(#district_rr) {
+    display: block !important;
+  }
+
+  .row:has(#district_rates):has(#district_rr)
+  > div {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .card-body {
+    padding: 14px;
+  }
+
+  .navbar-brand {
+    font-size: 18px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+}
+
+/* Remove excess district table spacing */
+#district_table {
+  height: auto !important;
+  min-height: 0 !important;
+  flex: none !important;
+}
+#district_table .dataTables_wrapper {
+  height: auto !important;
+  min-height: 0 !important;
+}
+#district_warning {
+  margin-top: 12px;
+}
+
+/* Final table accessibility corrections */
+
+caption, table caption {
+  color: #243B55 !important;
+}
+
+.dataTables_wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.dataTables_wrapper table {
+  width: 100% !important;
+}
+
+.dataTables_wrapper .paginate_button {
+  color: #243B55 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #AAB8C8 !important;
+}
+
+.dataTables_wrapper .paginate_button.current,
+.dataTables_wrapper .paginate_button:hover {
+  color: #FFFFFF !important;
+  background: #243B55 !important;
+}
+
+.dataTables_wrapper .paginate_button:focus-visible {
+  outline: 3px solid #243B55 !important;
+  outline-offset: 2px;
+}
+
+.dataTables_wrapper .paginate_button.disabled {
+  color: #526174 !important;
+  background: #F2F5F9 !important;
+}
