@@ -25,3 +25,19 @@ The website is built using Quarto and RStudio and hosted with GitHub Pages.
 ## Website
 
 <https://ericadgjl-huang.github.io>
+
+## Final Team Project: *Unequal Discipline*
+
+This repository also holds the code and data of our EPPS 6356 final team project
+(Nedret Sen-Cavus, Anugraha Samuel Gloria, and Huang, Shao-Kang). The project files are:
+
+| What | Where |
+|---|---|
+| Data download, cleaning and models (run in order) | `scripts/tea/01_download_tea.R` … `10_maps_for_report.R` |
+| Cleaned data and variable descriptions | `data/tea/` (see `data/tea/README.md`) |
+| Report figures | `figures/` |
+| Final dashboard source code | `final_dashboard/` (see `final_dashboard/README.md`) |
+| Team generative AI disclosure | `final_dashboard/AI_DISCLOSURE.md` |
+| Live dashboard | <https://01a25958-b886-18fb-3ecf-7edbeafce68d.share.connect.posit.cloud/> |
+
+Everything else in this repository belongs to my personal course website.
