@@ -78,6 +78,9 @@ website:
             text: "Class 4"
           - href: ai-log-class5.qmd
             text: "Class 5"
+          - text: "---"
+          - href: ai-log-final.qmd
+            text: "Final Project"
       - href: cv.qmd
         text: CV
     right:

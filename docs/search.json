@@ -1083,5 +1083,47 @@
     "title": "Research",
     "section": "Research Project",
     "text": "Research Project\n\nWeather Forecasting with Fourier Neural Operators\nThis project investigates the use of Fourier Neural Operators and related deep-learning architectures for spatiotemporal weather forecasting.\nData-generating process. The data are derived from ERA5, a global atmospheric reanalysis dataset produced by the European Centre for Medium-Range Weather Forecasts (ECMWF). ERA5 combines historical observations from satellites, weather stations, and other instruments with numerical weather prediction models to generate consistent estimates of atmospheric conditions over time."
+  },
+  {
+    "objectID": "ai-log-final.html",
+    "href": "ai-log-final.html",
+    "title": "Final Project: AI Use Log",
+    "section": "",
+    "text": "This page documents my use of generative AI for the EPPS 6356 final team project, Unequal Discipline: Racial Disparities in School Discipline across Texas Public School Districts, 2018–19 to 2023–24 (report, presentation, and dashboard), following the course AI policy. It covers my own use only; my teammates describe their use in Appendix B of the report."
+  },
+  {
+    "objectID": "ai-log-final.html#tool-information",
+    "href": "ai-log-final.html#tool-information",
+    "title": "Final Project: AI Use Log",
+    "section": "Tool Information",
+    "text": "Tool Information\n\n\n\n\n\n\n\nItem\nDetails\n\n\n\n\nTool\nClaude (Anthropic), mainly the Claude Opus 5.5 model, used in the claude.ai app\n\n\nConnections\nMy course folder and website folder on my computer, GitHub, Google Docs, and Google Slides\n\n\nDates\nLate November – December 9, 2026\n\n\nLanguage\nThe conversation was in Traditional Chinese; English text for the team and the report was drafted in English\n\n\nMy files\nscripts/tea/05_h1_model.R, scripts/tea/06_trend_figure.R, data/tea/h1_estimates.csv, data/tea/h1_simulated_rr.csv, final_dashboard/ (integration), the shared Google Doc report and Google Slides deck"
+  },
+  {
+    "objectID": "ai-log-final.html#what-claude-did",
+    "href": "ai-log-final.html#what-claude-did",
+    "title": "Final Project: AI Use Log",
+    "section": "What Claude Did",
+    "text": "What Claude Did\nModel and code (Sections 3–5 of the report)\n\nExplained the method I used for Hypothesis 1 step by step, so that I could answer questions about it: the Poisson model with district-year fixed effects, why the conditional (multinomial) likelihood removes the district-year baselines, why standard errors are clustered by district, and how the King, Tomz, and Wittenberg (2000) simulation gives the 95 percent intervals.\nWrote and debugged 05_h1_model.R and 06_trend_figure.R, and checked that the conditional likelihood gives the same coefficients as a regular glm() with dummy variables.\nDrafted the English text of Sections 3–5 and the Abstract, and corrected numbers after I reviewed a revised version (three simulated values were wrong in that version).\n\nReport (shared Google Doc)\n\nDrafted the missing sections on the deadline day (Sections 1, 2, 6, 7, 8, 9 and the AI appendix) from my teammates’ figures and script outputs, so the team had a complete version to edit. My teammates then reviewed and corrected their sections.\nFixed errors my teammate Nedret found: the Dallas ISD sentence (only out-of-school suspensions are zero after 2021–22), the description of Chen et al. (2025), and the page numbers and italics in that reference.\nRemoved the editing notes and built the submission file SenCavus_Gloria_Huang_finalproject (Word and PDF).\n\nDashboard and slides\n\nIntegrated Anugraha’s dashboard into my repository, added the Where and When page with Nedret’s maps and trends, fixed accessibility problems, ran the axe-core checks (0 violations on all 7 pages), and deployed it on Posit Connect Cloud.\nEdited slides 10–15 in Google Slides (new numbers, screenshot, links, H2 results), and wrote short speaker scripts for my slides after we learned the time limit is about 10 minutes.\n\nCommunication and translation\n\nDrafted English WhatsApp messages to my teammates and an email to Dr. Ho about the due date, because English is not my first language.\nTranslated the report and the slides into Chinese (first and second versions) so that I could check the content."
+  },
+  {
+    "objectID": "ai-log-final.html#prompts",
+    "href": "ai-log-final.html#prompts",
+    "title": "Final Project: AI Use Log",
+    "section": "Prompts",
+    "text": "Prompts\nThe conversation was long (about ten days). These are the prompts that shaped the work, with English translations.\n\n\n這要在哪裡輸入阿 啊我的那個模型是已經做好了嗎 我覺得要跟我說一下模型怎麼做之類的\n(Where do I type this? Is my model already done? I think you should explain how the model works.)\n\n\n那我現在要傳什麼訊息給組員\n(What message should I send to my teammates now?)\n\n\n可以幫我撰寫摘要嗎\n(Can you write the abstract for me?)\n\n\n你有沒有辦法直接改google文件嗎 你之前是有插件能直接改google簡報的\n(Can you edit the Google Doc directly? Earlier you had a connector that could edit Google Slides directly.)\n\n\n開始\n(Start. — my reply after we agreed to draft the missing sections on the deadline day)\n\n\n這樣我們的簡報時間大概是幾分鐘呢 因為有前一堂課的同學這樣說 另外可否幫我的簡報都加上講稿呢\n(So about how many minutes is our presentation? A classmate from the earlier class said so. Also, could you add speaker scripts to all of my slides?)\n\n\nWORD和PPT檔幫我生成中文版 … 另外幫我生成可繳交版的DOC … 我的ai policy請也幫我加入\n(Make Chinese versions of the Word and PowerPoint files … also make a submittable Word file … and please add my AI policy.)"
+  },
+  {
+    "objectID": "ai-log-final.html#my-decisions",
+    "href": "ai-log-final.html#my-decisions",
+    "title": "Final Project: AI Use Log",
+    "section": "My Decisions",
+    "text": "My Decisions\n\nFor Hypothesis 1 we used a within-district model; I asked for a full explanation of the model so that I can answer questions about it myself.\nI checked the course syllabus with Claude, concluded the report was due on December 9, and decided to draft the missing sections so the team would have a complete version on time; I asked my teammates to review and edit their own sections.\nI chose to disclose AI use in the report (Appendix B) and on this page instead of trying to hide it.\nI kept my name in the byline as “Huang, Shao-Kang”."
+  },
+  {
+    "objectID": "ai-log-final.html#verification",
+    "href": "ai-log-final.html#verification",
+    "title": "Final Project: AI Use Log",
+    "section": "Verification",
+    "text": "Verification\n\nEvery number in the report comes from the R scripts in this repository; Nedret checked the numbers in Sections 6, 7.3 and 7.4 against the script outputs.\nNedret found the Dallas ISD and Chen et al. (2025) errors; Claude confirmed both against the data and the paper before fixing them.\nRan axe-core on all 7 dashboard pages: 0 violations.\nOpened the live dashboard and confirmed the updated Dallas ISD text.\nExported the report to PDF and checked the page count and figures."
   }
 ]
