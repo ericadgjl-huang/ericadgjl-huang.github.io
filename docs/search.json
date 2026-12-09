@@ -1096,7 +1096,7 @@
     "href": "ai-log-final.html#tool-information",
     "title": "Final Project: AI Use Log",
     "section": "Tool Information",
-    "text": "Tool Information\n\n\n\n\n\n\n\nItem\nDetails\n\n\n\n\nTool\nClaude (Anthropic), mainly the Claude Opus 5.5 model, used in the claude.ai app\n\n\nConnections\nMy course folder and website folder on my computer, GitHub, Google Docs, and Google Slides\n\n\nDates\nLate November – December 9, 2026\n\n\nLanguage\nThe conversation was in Traditional Chinese; English text for the team and the report was drafted in English\n\n\nMy files\nscripts/tea/05_h1_model.R, scripts/tea/06_trend_figure.R, data/tea/h1_estimates.csv, data/tea/h1_simulated_rr.csv, final_dashboard/ (integration), the shared Google Doc report and Google Slides deck"
+    "text": "Tool Information\n\n\n\n\n\n\n\nItem\nDetails\n\n\n\n\nTool\nClaude (Anthropic), mainly the Claude Opus 5.5 model, used in the claude.ai app\n\n\nConnections\nMy course folder and website folder on my computer, GitHub, Google Docs, and Google Slides\n\n\nDates\nNovember 16 – December 9, 2026 (the team data work started with Assignment 9)\n\n\nLanguage\nThe conversation was in Traditional Chinese; English text for the team and the report was drafted in English\n\n\nMy files\nscripts/tea/05_h1_model.R, scripts/tea/06_trend_figure.R, data/tea/h1_estimates.csv, data/tea/h1_simulated_rr.csv, final_dashboard/ (integration), the shared Google Doc report and Google Slides deck"
   },
   {
     "objectID": "ai-log-final.html#what-claude-did",
@@ -1125,5 +1125,12 @@
     "title": "Final Project: AI Use Log",
     "section": "Verification",
     "text": "Verification\n\nEvery number in the report comes from the R scripts in this repository; Nedret checked the numbers in Sections 6, 7.3 and 7.4 against the script outputs.\nNedret found the Dallas ISD and Chen et al. (2025) errors; Claude confirmed both against the data and the paper before fixing them.\nRan axe-core on all 7 dashboard pages: 0 violations.\nOpened the live dashboard and confirmed the updated Dallas ISD text.\nExported the report to PDF and checked the page count and figures."
+  },
+  {
+    "objectID": "ai-log-final.html#full-conversation",
+    "href": "ai-log-final.html#full-conversation",
+    "title": "Final Project: AI Use Log",
+    "section": "Full Conversation",
+    "text": "Full Conversation\nThe course AI policy asks for the entire exchange. It is available in two forms:\n\nShared conversation (Claude): https://claude.ai/share/b78826c8-bf4f-4378-a34d-6cc642eb4326\nPDF with my prompts highlighted in yellow (72 pages): Final_Project_Claude_conversation_highlighted.pdf\n\nThe PDF is a printout of the shared conversation. The highlights were added automatically to every message I wrote, so they mark my prompts; Claude’s replies are not highlighted."
   }
 ]
