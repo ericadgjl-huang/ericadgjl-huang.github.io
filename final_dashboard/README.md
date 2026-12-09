@@ -148,7 +148,9 @@ The existing backup files have been retained to support recovery if subsequent m
 
 - New page **Where and When** with Member 2's spatial and longitudinal outputs: risk ratio map, proportional symbol map, trend by year and ratio by locale (`images/10`–`13`).
 - **Visual Perception** page: new section with Member 2's H2a (counts vs. risk ratios) and H2b (point estimates vs. intervals) figures (`images/14`–`15`).
-- **Dallas ISD**: the zero suspensions from 2021-22 onward are not a data error. Dallas ISD replaced most in-school and out-of-school suspensions with campus Reset Centers in 2021-22. The Methodology text and the District Explorer note now say this.
+- **Dallas ISD**: the zero out-of-school suspensions from 2021-22 onward are not a data error. Dallas ISD replaced most out-of-school suspensions with campus Reset Centers in 2021-22; in-school suspensions are still reported. The Methodology text and the District Explorer note (shown for OSS only) now say this.
+- **Credits**: "Member 1" and "Member 2" were replaced by team members' names.
+- **Accessibility**: `accessibility/final/where_and_when_accessibility_final.json` adds the axe-core result for the new Where and When page.
 - **Economic Disadvantage** interpretation aligned with the model: Hispanic-White ratios narrow clearly; Black-White ratios decline only slightly and stay near or above 2 (not statistically clear for OSS and DAEP).
 - **Accessibility**: `a11y_selectize_fix.html` gives the dropdown search boxes the same accessible name as their labels (axe rule `label`). axe-core 4.10.2 (WCAG 2 A/AA rules) reports zero violations on all seven pages after the change.
 - Folder lives at `final_dashboard/` in the project repository and is deployed separately on Posit Connect Cloud (`manifest.json` written with `rsconnect::writeManifest()`).

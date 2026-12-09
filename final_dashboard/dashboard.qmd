@@ -376,7 +376,7 @@ tagList(
   ),
 
   tags$p(
-    "Spatial and longitudinal analysis: Member 2. Source: Texas Education Agency, Discipline Action Group Summary Reports, 2018-19 to 2023-24; NCES EDGE School District Characteristics 2023-24."
+    "Spatial and longitudinal analysis: Nedret Sen-Cavus. Source: Texas Education Agency, Discipline Action Group Summary Reports, 2018-19 to 2023-24; NCES EDGE School District Characteristics 2023-24."
   )
 )
 ```
@@ -468,6 +468,7 @@ tagList(
   tags$table(
 
     class = "table table-striped",
+    `data-quarto-disable-processing` = "true",
 
     tags$caption(
       "Matched district comparison, OSS, 2023-24"
@@ -537,7 +538,7 @@ tagList(
   ),
 
   tags$p(
-    "Ranking by point estimates puts East Bernard ISD, with only 73 Black students, second. Ranking by the lower end of the 95 percent interval removes three small districts from the top ten. Analysis: Member 2."
+    "Ranking by point estimates puts East Bernard ISD, with only 73 Black students, second. Ranking by the lower end of the 95 percent interval removes three small districts from the top ten. Analysis: Nedret Sen-Cavus."
   )
 )
 ```
@@ -559,7 +560,7 @@ tagList(
   section_title("Data and Measures"),
 
   tags$p(
-    "Source: Texas Education Agency Discipline Action Group Summary Reports; analytical datasets prepared by Member 1. Study period: 2018-19 to 2023-24. Selected groups: Black, Hispanic and White students. Selected actions: ISS, OSS and DAEP."
+    "Source: Texas Education Agency Discipline Action Group Summary Reports; analytical datasets prepared by Shao-Kang (Eric) Huang. Study period: 2018-19 to 2023-24. Selected groups: Black, Hispanic and White students. Selected actions: ISS, OSS and DAEP."
   ),
 
   tags$p(
@@ -620,14 +621,14 @@ tagList(
     ),
 
     tags$li(
-      "Dallas ISD reports zero suspensions from 2021-22 onward. This is not a data error: the district replaced most in-school and out-of-school suspensions with campus Reset Centers in 2021-22, so its later ratios cannot be computed."
+      "Dallas ISD reports zero out-of-school suspensions from 2021-22 onward. This is not a data error: the district replaced most out-of-school suspensions with campus Reset Centers in 2021-22, so its later OSS ratios cannot be computed. In-school suspensions are still reported."
     )
   ),
 
   section_title("Project Integration"),
 
   tags$p(
-    "Spatial and longitudinal outputs (maps, trend by year, ratio by locale) and the H2a/H2b display comparisons are from Member 2; the data cleaning and fixed-effects models are from Member 1. Code: github.com/ericadgjl-huang/ericadgjl-huang.github.io (scripts/tea)."
+    "Spatial and longitudinal outputs (maps, trend by year, ratio by locale) and the H2a/H2b display comparisons are from Nedret Sen-Cavus; the data cleaning and fixed-effects models are from Shao-Kang (Eric) Huang; the dashboard design and accessibility testing are from Anugraha Samuel Gloria. Code: github.com/ericadgjl-huang/ericadgjl-huang.github.io (scripts/tea)."
   )
 )
 ```
@@ -1003,7 +1004,7 @@ output$district_warning <- renderText({
 
     input$year %in% c("2021-22", "2022-23", "2023-24") &&
 
-    input$action %in% c("ISS", "OSS")
+    input$action == "OSS"
 
   ) {
 
@@ -1012,9 +1013,9 @@ output$district_warning <- renderText({
       notes,
 
       paste(
-        "Note: Dallas ISD replaced most suspensions with",
-        "campus Reset Centers in 2021-22, so it reports",
-        "zero suspensions from that year onward."
+        "Note: Dallas ISD replaced most out-of-school suspensions",
+        "with campus Reset Centers in 2021-22, so it reports",
+        "zero out-of-school suspensions from that year onward."
       )
     )
   }
