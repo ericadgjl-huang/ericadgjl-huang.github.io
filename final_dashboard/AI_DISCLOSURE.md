@@ -1,0 +1,29 @@
+# Generative AI Disclosure — Final Team Project
+
+EPPS 6356 Data Visualization, Fall 2026 · *Unequal Discipline: Racial Disparities in
+School Discipline across Texas Public School Districts, 2018–19 to 2023–24*
+
+As required by the course AI policy, each team member lists the tools used, how and why
+they were used, and the full prompt history with the most relevant parts highlighted.
+A summary of each member's use is also in Appendix B of the final report.
+
+## Huang, Shao-Kang (Eric)
+
+- **Tool:** Claude (Anthropic), mainly Claude Opus 5.5, in the claude.ai app, connected
+  to GitHub, Google Docs and Google Slides.
+- **How and why:** see the AI use log:
+  <https://ericadgjl-huang.github.io/ai-log-final.html>
+- **Full conversation:**
+  <https://claude.ai/share/b78826c8-bf4f-4378-a34d-6cc642eb4326>
+
+## Nedret Sen-Cavus
+
+- **Tool:** Claude (Opus 5.5), in the claude.ai app, connected to GitHub and Google Docs.
+- **How and why:** see Appendix B of the final report.
+- **Full conversation:** *(link or file to be added)*
+
+## Anugraha Samuel Gloria
+
+- **Tool:** ChatGPT (OpenAI), web application.
+- **How and why:** see Appendix B of the final report.
+- **Prompt history:** *(to be added)*
