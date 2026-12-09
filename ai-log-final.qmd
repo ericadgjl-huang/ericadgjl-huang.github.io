@@ -23,15 +23,12 @@ use in Appendix B of the report.
 
 ## Full Conversation
 
-The course AI policy asks for the entire exchange. It is available in two forms:
+The course AI policy asks for the entire exchange. The complete conversation with Claude
+is shared here:
 
-- **Shared conversation (Claude):** <https://claude.ai/share/b78826c8-bf4f-4378-a34d-6cc642eb4326>
-- **PDF with my prompts highlighted in yellow** (72 pages):
-  [Final_Project_Claude_conversation_highlighted.pdf](files/Final_Project_Claude_conversation_highlighted.pdf)
+<https://claude.ai/share/b78826c8-bf4f-4378-a34d-6cc642eb4326>
 
-The PDF is a printout of the shared conversation. The highlights were added
-automatically to every message I wrote, so they mark my prompts; Claude's replies are
-not highlighted.
+The most relevant prompts are listed in the [Prompts](#prompts) section below.
 
 ## What Claude Did
 

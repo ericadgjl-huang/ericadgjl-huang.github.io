@@ -1131,6 +1131,6 @@
     "href": "ai-log-final.html#full-conversation",
     "title": "Final Project: AI Use Log",
     "section": "Full Conversation",
-    "text": "Full Conversation\nThe course AI policy asks for the entire exchange. It is available in two forms:\n\nShared conversation (Claude): https://claude.ai/share/b78826c8-bf4f-4378-a34d-6cc642eb4326\nPDF with my prompts highlighted in yellow (72 pages): Final_Project_Claude_conversation_highlighted.pdf\n\nThe PDF is a printout of the shared conversation. The highlights were added automatically to every message I wrote, so they mark my prompts; Claude’s replies are not highlighted."
+    "text": "Full Conversation\nThe course AI policy asks for the entire exchange. The complete conversation with Claude is shared here:\nhttps://claude.ai/share/b78826c8-bf4f-4378-a34d-6cc642eb4326\nThe most relevant prompts are listed in the Prompts section below."
   }
 ]
