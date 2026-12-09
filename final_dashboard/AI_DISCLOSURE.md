@@ -26,4 +26,5 @@ A summary of each member's use is also in Appendix B of the final report.
 
 - **Tool:** ChatGPT (OpenAI), web application.
 - **How and why:** see Appendix B of the final report.
-- **Prompt history:** *(to be added)*
+- **Prompt history:** [ai_logs/Anugraha_AI_Disclosure_Prompts.md](ai_logs/Anugraha_AI_Disclosure_Prompts.md)
+  (original Word file: [ai_logs/Anugraha_AI_Disclosure_Prompts.docx](ai_logs/Anugraha_AI_Disclosure_Prompts.docx))
