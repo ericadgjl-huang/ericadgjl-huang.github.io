@@ -39,6 +39,9 @@ website:
             text: "Assignment 9: Maps & Reactive Dashboard"
           - href: maps.qmd
             text: "    ↳ Static maps"
+          - text: "---"
+          - href: final-project.qmd
+            text: "Final Team Project: Unequal Discipline"
       - text: Classes
         menu:
           - href: class2-data-guide.qmd

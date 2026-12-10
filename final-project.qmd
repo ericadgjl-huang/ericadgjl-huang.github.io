@@ -1,0 +1,49 @@
+---
+title: "Final Team Project: Unequal Discipline"
+subtitle: "Racial disparities in school discipline across Texas public school districts, 2018–19 to 2023–24"
+toc: true
+---
+
+**Team:** Nedret Sen-Cavus, Anugraha Samuel Gloria, and Huang, Shao-Kang (Eric)
+· EPPS 6356 Data Visualization, Fall 2026, Dr. Karl Ho · Submitted December 9, 2026
+
+## Project links
+
+| | |
+|---|---|
+| **Final report (PDF)** | [SenCavus_Gloria_Huang_finalproject.pdf](files/SenCavus_Gloria_Huang_finalproject.pdf) |
+| **Presentation slides (PDF)** | [SenCavus_Gloria_Huang_finalpresentation.pdf](files/SenCavus_Gloria_Huang_finalpresentation.pdf) |
+| **Interactive dashboard** | [Unequal Discipline dashboard on Posit Connect Cloud](https://01a25958-b886-18fb-3ecf-7edbeafce68d.share.connect.posit.cloud/) |
+| **Code and data** | [Repository guide](https://github.com/ericadgjl-huang/ericadgjl-huang.github.io#final-team-project-unequal-discipline): data and model scripts in [`scripts/tea/`](https://github.com/ericadgjl-huang/ericadgjl-huang.github.io/tree/main/scripts/tea), dashboard source in [`final_dashboard/`](https://github.com/ericadgjl-huang/ericadgjl-huang.github.io/tree/main/final_dashboard) |
+| **AI disclosure** | Team: [`AI_DISCLOSURE.md`](https://github.com/ericadgjl-huang/ericadgjl-huang.github.io/blob/main/final_dashboard/AI_DISCLOSURE.md) · Mine: [Final Project AI use log](ai-log-final.qmd) |
+| **Earlier steps** | [Assignment 8: Dashboard & Project Plan](assignment8.qmd) · [Assignment 9: Maps & Reactive Dashboard](assignment9.qmd) |
+
+## What the project asks
+
+Texas publishes discipline data for every school district, but raw counts and statewide
+totals are easy to misread. We asked two questions:
+
+1. **H1.** Are Black and Hispanic students disciplined more often than White students
+   *in the same district and year*, for in-school suspension (ISS), out-of-school
+   suspension (OSS), and DAEP placement?
+2. **H2.** Do common display choices (counts versus rates, point estimates versus
+   intervals) change which districts look most unequal?
+
+## Main findings
+
+- In the same district and year, Black students are **2.81 times** as likely as White
+  students to receive an out-of-school suspension (95% interval 2.61–3.02), 2.11 times
+  for ISS, and 2.39 times for DAEP. Hispanic students' ratios range from 1.18 to 1.33.
+- The Black–White gap stays above 2 in richer and poorer districts, and the median
+  district ratio stayed near 2.5 in every year before, during, and after COVID-19.
+- Display choices matter: rankings by raw counts and by risk ratios share only one of
+  their top ten districts, and ranking by point estimates puts districts with as few as 73
+  Black students near the top.
+
+## Who did what
+
+| Member | Main contribution |
+|---|---|
+| **Huang, Shao-Kang (Eric)** | TEA data download and cleaning (120 files); district-year fixed-effects Poisson model with clustered standard errors and simulation (H1, Sections 3–5 of the report); integration and deployment of the final dashboard; slides and report editing |
+| **Nedret Sen-Cavus** | Team coordination; maps, trends by year, locale comparison, and the H2 display comparisons (Sections 6–7) |
+| **Anugraha Samuel Gloria** | Quarto/Shiny dashboard design and accessibility testing (axe-core, 0 violations on all pages) |

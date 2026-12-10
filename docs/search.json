@@ -1132,5 +1132,40 @@
     "title": "Final Project: AI Use Log",
     "section": "Full Conversation",
     "text": "Full Conversation\nThe course AI policy asks for the entire exchange. The complete conversation with Claude is shared here:\nhttps://claude.ai/share/b78826c8-bf4f-4378-a34d-6cc642eb4326\nThe most relevant prompts are listed in the Prompts section below."
+  },
+  {
+    "objectID": "final-project.html",
+    "href": "final-project.html",
+    "title": "Final Team Project: Unequal Discipline",
+    "section": "",
+    "text": "Team: Nedret Sen-Cavus, Anugraha Samuel Gloria, and Huang, Shao-Kang (Eric) · EPPS 6356 Data Visualization, Fall 2026, Dr. Karl Ho · Submitted December 9, 2026"
+  },
+  {
+    "objectID": "final-project.html#project-links",
+    "href": "final-project.html#project-links",
+    "title": "Final Team Project: Unequal Discipline",
+    "section": "Project links",
+    "text": "Project links\n\n\n\nFinal report (PDF)\nSenCavus_Gloria_Huang_finalproject.pdf\n\n\nPresentation slides (PDF)\nSenCavus_Gloria_Huang_finalpresentation.pdf\n\n\nInteractive dashboard\nUnequal Discipline dashboard on Posit Connect Cloud\n\n\nCode and data\nRepository guide: data and model scripts in scripts/tea/, dashboard source in final_dashboard/\n\n\nAI disclosure\nTeam: AI_DISCLOSURE.md · Mine: Final Project AI use log\n\n\nEarlier steps\nAssignment 8: Dashboard & Project Plan · Assignment 9: Maps & Reactive Dashboard"
+  },
+  {
+    "objectID": "final-project.html#what-the-project-asks",
+    "href": "final-project.html#what-the-project-asks",
+    "title": "Final Team Project: Unequal Discipline",
+    "section": "What the project asks",
+    "text": "What the project asks\nTexas publishes discipline data for every school district, but raw counts and statewide totals are easy to misread. We asked two questions:\n\nH1. Are Black and Hispanic students disciplined more often than White students in the same district and year, for in-school suspension (ISS), out-of-school suspension (OSS), and DAEP placement?\nH2. Do common display choices (counts versus rates, point estimates versus intervals) change which districts look most unequal?"
+  },
+  {
+    "objectID": "final-project.html#main-findings",
+    "href": "final-project.html#main-findings",
+    "title": "Final Team Project: Unequal Discipline",
+    "section": "Main findings",
+    "text": "Main findings\n\nIn the same district and year, Black students are 2.81 times as likely as White students to receive an out-of-school suspension (95% interval 2.61–3.02), 2.11 times for ISS, and 2.39 times for DAEP. Hispanic students’ ratios range from 1.18 to 1.33.\nThe Black–White gap stays above 2 in richer and poorer districts, and the median district ratio stayed near 2.5 in every year before, during, and after COVID-19.\nDisplay choices matter: rankings by raw counts and by risk ratios share only one of their top ten districts, and ranking by point estimates puts districts with as few as 73 Black students near the top."
+  },
+  {
+    "objectID": "final-project.html#who-did-what",
+    "href": "final-project.html#who-did-what",
+    "title": "Final Team Project: Unequal Discipline",
+    "section": "Who did what",
+    "text": "Who did what\n\n\n\n\n\n\n\nMember\nMain contribution\n\n\n\n\nHuang, Shao-Kang (Eric)\nTEA data download and cleaning (120 files); district-year fixed-effects Poisson model with clustered standard errors and simulation (H1, Sections 3–5 of the report); integration and deployment of the final dashboard; slides and report editing\n\n\nNedret Sen-Cavus\nTeam coordination; maps, trends by year, locale comparison, and the H2 display comparisons (Sections 6–7)\n\n\nAnugraha Samuel Gloria\nQuarto/Shiny dashboard design and accessibility testing (axe-core, 0 violations on all pages)"
   }
 ]
