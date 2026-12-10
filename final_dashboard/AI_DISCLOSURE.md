@@ -18,10 +18,14 @@ A summary of each member's use is also in Appendix B of the final report.
 
 ## Nedret Sen-Cavus
 
-- **Tool:** Claude (Opus 5.5), in the claude.ai app, connected to GitHub and Google Docs.
+- **Tools:** Claude (Opus 5.5), in the claude.ai app, connected to GitHub and Google Docs;
+  and Gemini (Google), in the Gemini app.
 - **How and why:** see Appendix B of the final report.
-- **Full conversation:**
-  <https://claude.ai/share/8d5c3f37-5250-465a-a417-ad169aae7578>
+- **Full conversations:**
+  - Claude: <https://claude.ai/share/8d5c3f37-5250-465a-a417-ad169aae7578>
+  - Gemini: <https://share.gemini.google/ljifwgqrQYCP>,
+    <https://share.gemini.google/FCVrD3hqvpqU>,
+    <https://share.gemini.google/YeuXlm1h4fXb>
 
 ## Anugraha Samuel Gloria
 
