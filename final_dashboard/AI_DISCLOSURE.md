@@ -20,7 +20,8 @@ A summary of each member's use is also in Appendix B of the final report.
 
 - **Tool:** Claude (Opus 5.5), in the claude.ai app, connected to GitHub and Google Docs.
 - **How and why:** see Appendix B of the final report.
-- **Full conversation:** *(link or file to be added)*
+- **Full conversation:**
+  <https://claude.ai/share/8d5c3f37-5250-465a-a417-ad169aae7578>
 
 ## Anugraha Samuel Gloria
 
