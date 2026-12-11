@@ -803,7 +803,7 @@ tagList(
   ),
 
   tags$p(
-    "R packages: shiny, bslib and bsicons (dashboard and value boxes); readr, dplyr, tidyr and stringr (data); ggplot2 and scales (charts); DT (tables); leaflet and sf (interactive map); MASS (simulation in the model scripts). The simulation intervals follow King, Tomz and Wittenberg (2000) and were coded directly in scripts/tea/05_h1_model.R; the clarify package was not used. Code: github.com/ericadgjl-huang/ericadgjl-huang.github.io (scripts/tea and final_dashboard)."
+    "R packages: shiny, bslib and bsicons (dashboard and value boxes); readr, dplyr, tidyr and stringr (data); ggplot2 and scales (charts); DT (tables); leaflet and sf (interactive map); MASS (simulation in the model scripts). The simulation intervals follow King, Tomz and Wittenberg (2000) and are coded in scripts/tea/05_h1_model.R. Code: github.com/ericadgjl-huang/ericadgjl-huang.github.io (scripts/tea and final_dashboard)."
   )
 )
 ```
