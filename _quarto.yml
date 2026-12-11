@@ -7,7 +7,7 @@ project:
     - "!final_dashboard/"   # final team dashboard, also deployed to Posit Connect Cloud
 
 website:
-  title: "Huang, SHAO-KANG(Eric)"
+  title: "Huang, Shao-Kang"
   description: "MS Student in Social Data Analytics and Research at UTD"
   navbar:
     left:
