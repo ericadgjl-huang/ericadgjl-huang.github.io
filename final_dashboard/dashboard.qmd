@@ -26,6 +26,11 @@ library(dplyr)
 library(ggplot2)
 library(scales)
 library(DT)
+library(bslib)
+library(bsicons)
+library(leaflet)
+library(sf)
+library(stringr)
 
 # Import analytical datasets
 
@@ -86,6 +91,33 @@ section_title <- function(x) {
     )
   )
 }
+# Interactive map data (from Assignment 9, Shao-Kang (Eric) Huang)
+# Boundaries: NCES EDGE 2023-24, simplified and stored in EPSG:4326 for Leaflet.
+# Charter networks have no boundary, so the join keeps traditional districts only.
+
+district_shapes <- readRDS("data/tx_districts_web.rds")
+
+map_data <- district_shapes |>
+  select(district, county, locale_type) |>
+  inner_join(
+    filter(district_year, charter == "Traditional ISD"),
+    by = "district"
+  ) |>
+  mutate(name = str_replace(str_to_title(distname), "\\bIsd\\b", "ISD"))
+
+map_measures <- c(
+  "Black/White risk ratio" = "rrr_black",
+  "Hispanic/White risk ratio" = "rrr_hispanic",
+  "All students: risk (%)" = "risk_all"
+)
+
+ratio_breaks <- c(0, 0.8, 1.25, 2, 3, 5, Inf)
+ratio_labels <- c("Under 0.8", "0.8 to 1.25 (about equal)", "1.25 to 2", "2 to 3", "3 to 5", "5 or more")
+ratio_cols <- c("#7FA6D3", "#F4EFE9", "#F6CDB0", "#E99A68", "#C8551E", "#7A2C0E")
+risk_breaks <- c(0, 1, 2, 4, 6, 10, Inf)
+risk_labels <- c("Under 1%", "1 to 2%", "2 to 4%", "4 to 6%", "6 to 10%", "10% or more")
+risk_cols <- c("#FBE3D2", "#F6C4A2", "#EE9D6C", "#DB7440", "#B44816", "#6B260B")
+na_col <- "#CCCCCC"
 ```
 
 # Overview
@@ -268,6 +300,141 @@ tagList(
 )
 ```
 
+# Interactive Map
+
+## Map filters {.sidebar}
+
+```{r}
+tagList(
+
+  selectInput(
+    "map_measure",
+    "Measure",
+    choices = map_measures
+  ),
+
+  selectInput(
+    "map_action",
+    "Disciplinary action",
+    choices = c(
+      "Out-of-school suspension" = "OSS",
+      "In-school suspension" = "ISS",
+      "DAEP placement" = "DAEP"
+    ),
+    selected = "OSS"
+  ),
+
+  selectInput(
+    "map_year",
+    "Academic year",
+    choices = sort(unique(district_year$school_year)),
+    selected = "2023-24"
+  ),
+
+  selectInput(
+    "map_locale",
+    "Districts",
+    choices = c("All districts" = "All", "City", "Suburb", "Town", "Rural")
+  ),
+
+  tags$p(
+    tags$strong("Risk ratio: "),
+    "the share of Black (or Hispanic) students with at least one action, divided by the same share for White students in the same district. 1 means equal; 2 means twice as likely."
+  ),
+
+  tags$p(
+    tags$strong("Grey districts: "),
+    "TEA masked a count or a group has fewer than 30 students. Grey is not zero."
+  ),
+
+  tags$p(
+    tags$strong("Note: "),
+    "The trend chart uses all six years for the selected action and districts."
+  )
+)
+```
+
+## Row {.flow}
+
+```{r}
+#| title: "Interactive Map and Trends"
+
+# A plain div (not a fill container) keeps each output at its own height
+tags$div(
+  class = "interactive-map-page",
+  tags$h1(
+    "Interactive Map",
+    class = "visually-hidden accessible-page-heading"
+  ),
+
+  layout_columns(
+    fill = FALSE,
+    value_box(
+      title = "Districts with a reliable value",
+      value = textOutput("map_n_value"),
+      showcase = bs_icon("geo-alt"),
+      theme = "light"
+    ),
+    value_box(
+      title = textOutput("map_med_title", inline = TRUE),
+      value = textOutput("map_med_value"),
+      showcase = bs_icon("bar-chart"),
+      theme = value_box_theme(bg = navy, fg = "white")
+    ),
+    value_box(
+      title = textOutput("map_coverage_title", inline = TRUE),
+      value = textOutput("map_coverage"),
+      showcase = bs_icon("people"),
+      theme = "light"
+    )
+  ),
+
+  section_title("Where is the selected measure highest? Hover over or click a district"),
+
+  fluidRow(
+
+    column(
+      7,
+
+      leafletOutput(
+        "district_map",
+        height = "560px"
+      )
+    ),
+
+    column(
+      5,
+
+      plotOutput(
+        "map_top10",
+        height = "460px"
+      )
+    )
+  ),
+
+  tags$p(
+    "Colours use fixed classes, so maps for different years and actions can be compared. The bar chart lists the ten districts with the highest reliable values; the number of students in the group is in brackets."
+  ),
+
+  tags$hr(),
+
+  section_title("Has the gap changed since before COVID?"),
+
+  plotOutput(
+    "map_trend",
+    height = "420px"
+  ),
+
+  tags$p(
+    "Line: median risk ratio across districts with a reliable ratio. Band: middle half of districts (25th to 75th percentile), not a confidence interval."
+  ),
+
+  tags$p(
+    "The map and trend chart were first built for Assignment 9 by Shao-Kang (Eric) Huang and were added to this team dashboard. Boundaries: NCES EDGE 2023-24."
+  )
+)
+```
+
 # Model Findings
 
 ## Row {.flow}
@@ -373,6 +540,10 @@ tagList(
 
   tags$p(
     "The median Black-White ratio is largest in city districts (2.81) and smallest in rural districts (2.18), but it is above 2 in every type of district."
+  ),
+
+  tags$p(
+    "These are the static figures used in the report. To change the year, action or measure, use the Interactive Map page."
   ),
 
   tags$p(
@@ -628,7 +799,11 @@ tagList(
   section_title("Project Integration"),
 
   tags$p(
-    "Spatial and longitudinal outputs (maps, trend by year, ratio by locale) and the H2a/H2b display comparisons are from Nedret Sen-Cavus; the data cleaning and fixed-effects models are from Shao-Kang (Eric) Huang; the dashboard design and accessibility testing are from Anugraha Samuel Gloria. Code: github.com/ericadgjl-huang/ericadgjl-huang.github.io (scripts/tea)."
+    "All three members' work is combined in this one dashboard. Anugraha Samuel Gloria designed the dashboard, built the Overview, District Explorer, Model Findings, Economic Disadvantage and Visual Perception pages, and tested accessibility. Nedret Sen-Cavus produced the spatial and longitudinal figures (Where and When) and the H2a/H2b comparisons. Shao-Kang (Eric) Huang cleaned the data, fitted the fixed-effects models and built the Interactive Map page (first made for Assignment 9)."
+  ),
+
+  tags$p(
+    "R packages: shiny, bslib and bsicons (dashboard and value boxes); readr, dplyr, tidyr and stringr (data); ggplot2 and scales (charts); DT (tables); leaflet and sf (interactive map); MASS (simulation in the model scripts). The simulation intervals follow King, Tomz and Wittenberg (2000) and were coded directly in scripts/tea/05_h1_model.R; the clarify package was not used. Code: github.com/ericadgjl-huang/ericadgjl-huang.github.io (scripts/tea and final_dashboard)."
   )
 )
 ```
@@ -1143,5 +1318,157 @@ output$simulation_table <- DT::renderDT({
       scrollX = FALSE
     )
   )
+})
+
+# ==========================================
+# INTERACTIVE MAP (from Assignment 9)
+# ==========================================
+
+map_dat <- reactive({
+  req(input$map_measure, input$map_action, input$map_year, input$map_locale)
+  d <- map_data |>
+    filter(school_year == input$map_year, action == input$map_action)
+  if (input$map_locale != "All") d <- filter(d, locale_type == input$map_locale)
+  reliable <- switch(input$map_measure,
+    rrr_black = d$rrr_black_reliable,
+    rrr_hispanic = d$rrr_hispanic_reliable,
+    risk_all = !is.na(d$risk_all) & d$enrolled_all >= 30)
+  d$value <- ifelse(reliable %in% TRUE, d[[input$map_measure]], NA_real_)
+  d
+})
+
+map_is_ratio <- reactive(input$map_measure != "risk_all")
+map_group <- reactive(switch(input$map_measure,
+  rrr_black = "Black", rrr_hispanic = "Hispanic", "All"))
+map_var_label <- reactive({
+  if (map_is_ratio()) sprintf("%s/White risk ratio, %s (times as likely)", map_group(), input$map_action)
+  else sprintf("Students with at least one %s (%% of all students)", input$map_action)
+})
+map_big <- function(x) formatC(x, big.mark = ",", format = "d")
+map_fmt <- function(x, ratio) {
+  if (ratio) ifelse(is.na(x), "no reliable value", sprintf("%.2f", x))
+  else ifelse(is.na(x), "no reliable value", sprintf("%.1f%%", x))
+}
+
+output$map_n_value <- renderText(
+  sprintf("%d of %s", sum(!is.na(map_dat()$value)), map_big(nrow(map_dat()))))
+output$map_med_title <- renderText(if (map_is_ratio()) "Median risk ratio" else "Median risk")
+output$map_med_value <- renderText({
+  m <- median(map_dat()$value, na.rm = TRUE)
+  if (is.na(m)) "\u2013" else if (map_is_ratio()) sprintf("%.2f\u00d7", m) else sprintf("%.1f%%", m)
+})
+output$map_coverage_title <- renderText(
+  sprintf("%s covered by these districts",
+          switch(map_group(), Black = "Black students", Hispanic = "Hispanic students", "All students")))
+output$map_coverage <- renderText({
+  d <- sf::st_drop_geometry(map_dat())
+  n <- switch(input$map_measure, rrr_black = d$n_black, rrr_hispanic = d$n_hispanic, d$enrolled_all)
+  share <- sum(n[!is.na(d$value)], na.rm = TRUE) / sum(n, na.rm = TRUE)
+  if (is.nan(share)) "\u2013" else sprintf("%.0f%%", 100 * share)
+})
+
+# Draw the base map once, then update the polygons
+output$district_map <- renderLeaflet(
+  leaflet(options = leafletOptions(minZoom = 4, zoomSnap = 0.25, zoomDelta = 0.5)) |>
+    addProviderTiles(providers$Esri.WorldGrayCanvas) |>
+    fitBounds(-106.4, 25.9, -93.6, 36.4)
+)
+
+observe({
+  d <- map_dat()
+  ratio <- map_is_ratio()
+  if (ratio) { brks <- ratio_breaks; labs <- ratio_labels; cols <- ratio_cols }
+  else { brks <- risk_breaks; labs <- risk_labels; cols <- risk_cols }
+  cls <- cut(d$value, brks, labels = labs, right = FALSE)
+  d$fill <- ifelse(is.na(cls), na_col, cols[as.integer(cls)])
+
+  hover <- sprintf("<b>%s</b><br>%s: %s", d$name,
+                   if (ratio) "Risk ratio" else "Risk", map_fmt(d$value, ratio)) |>
+    lapply(htmltools::HTML)
+  popup <- sprintf(paste0(
+    "<b>%s</b><br>%s County \u00b7 %s<br><hr style='margin:4px 0'>",
+    "<b>%s:</b> %s<br>",
+    "Black students: %s%% of %s<br>Hispanic students: %s%% of %s<br>",
+    "White students: %s%% of %s<br>All students: %s%% of %s"),
+    d$name, str_remove(d$county, " County$"), d$locale_type, map_var_label(),
+    map_fmt(d$value, ratio),
+    ifelse(is.na(d$risk_black), "masked", sprintf("%.1f", d$risk_black)),
+    ifelse(is.na(d$n_black), "masked", map_big(d$n_black)),
+    ifelse(is.na(d$risk_hispanic), "masked", sprintf("%.1f", d$risk_hispanic)),
+    ifelse(is.na(d$n_hispanic), "masked", map_big(d$n_hispanic)),
+    ifelse(is.na(d$risk_white), "masked", sprintf("%.1f", d$risk_white)),
+    ifelse(is.na(d$n_white), "masked", map_big(d$n_white)),
+    ifelse(is.na(d$risk_all), "masked", sprintf("%.1f", d$risk_all)),
+    map_big(d$enrolled_all))
+
+  leafletProxy("district_map", data = d) |>
+    clearShapes() |>
+    clearControls() |>
+    addPolygons(fillColor = ~fill, fillOpacity = 0.85, color = "white", weight = 0.4,
+                label = hover, popup = popup,
+                labelOptions = labelOptions(direction = "auto"),
+                highlightOptions = highlightOptions(weight = 2.5, color = "#243B55",
+                                                    fillOpacity = 1, bringToFront = FALSE)) |>
+    addLegend(position = "bottomright", colors = c(cols, na_col),
+              labels = c(labs, "No reliable value"), opacity = 0.85,
+              title = HTML(str_replace(map_var_label(), " \\(", "<br>(")))
+})
+
+output$map_top10 <- renderPlot({
+  ratio <- map_is_ratio()
+  d <- map_dat() |> sf::st_drop_geometry() |> filter(!is.na(value)) |>
+    slice_max(value, n = 10, with_ties = FALSE)
+  validate(need(nrow(d) > 0, "No district has a reliable value for this selection."))
+  n_col <- switch(input$map_measure, rrr_black = "n_black", rrr_hispanic = "n_hispanic", "enrolled_all")
+  d <- d |> mutate(label = sprintf("%s (%s)", name, map_big(.data[[n_col]])),
+                   label = reorder(label, value))
+  p <- ggplot(d, aes(value, label)) +
+    geom_col(fill = navy, width = 0.7) +
+    geom_text(aes(label = map_fmt(value, ratio)), hjust = -0.15, size = 4, colour = "#243447") +
+    scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
+    labs(title = "Top 10 districts",
+         subtitle = sprintf("Highest: %s, %s", d$name[1], map_fmt(d$value[1], ratio)),
+         x = map_var_label(), y = NULL,
+         caption = sprintf("In brackets: number of %s enrolled. Source: TEA, %s.",
+                           switch(map_group(), Black = "Black students", Hispanic = "Hispanic students",
+                                  "students"), input$map_year)) +
+    explorer_theme +
+    theme(plot.title.position = "plot", plot.caption.position = "plot")
+  if (ratio) p <- p + geom_vline(xintercept = 1, linetype = "dashed", colour = "#526174")
+  p
+})
+
+output$map_trend <- renderPlot({
+  req(input$map_action, input$map_locale)
+  d <- map_data |> sf::st_drop_geometry() |> filter(action == input$map_action)
+  if (input$map_locale != "All") d <- filter(d, locale_type == input$map_locale)
+  tr <- bind_rows(
+    d |> filter(rrr_black_reliable %in% TRUE) |> mutate(group = "Black / White", v = rrr_black),
+    d |> filter(rrr_hispanic_reliable %in% TRUE) |> mutate(group = "Hispanic / White", v = rrr_hispanic)
+  ) |>
+    summarise(med = median(v), q1 = quantile(v, 0.25), q3 = quantile(v, 0.75), n = n(),
+              .by = c(group, school_year, year_start))
+  validate(need(nrow(tr) > 0, "No reliable risk ratios for this selection."))
+  last <- tr |> filter(year_start == max(year_start))
+  ggplot(tr, aes(year_start, med, colour = group, fill = group)) +
+    annotate("rect", xmin = 2018.5, xmax = 2020.5, ymin = -Inf, ymax = Inf, fill = "grey92") +
+    annotate("text", x = 2019.5, y = Inf, label = "COVID disruption", vjust = 1.5,
+             colour = "#526174", size = 4) +
+    geom_hline(yintercept = 1, linetype = "dashed", colour = "#526174") +
+    geom_ribbon(aes(ymin = q1, ymax = q3), alpha = 0.15, colour = NA) +
+    geom_line(linewidth = 1.1) + geom_point(size = 2.5) +
+    geom_text(data = last, aes(label = sprintf("%s\n%.2f\u00d7", str_remove(group, " / White"), med)),
+              hjust = -0.08, size = 4.2, show.legend = FALSE) +
+    scale_colour_manual(values = c("Black / White" = "#C8551E", "Hispanic / White" = "#3A6FB0"),
+                        aesthetics = c("colour", "fill"), guide = "none") +
+    scale_x_continuous(breaks = 2018:2023, labels = \(x) sprintf("%d-%02d", x, (x + 1) %% 100),
+                       expand = expansion(mult = c(0.03, 0.04))) +
+    labs(title = sprintf("Median risk ratio across districts, %s, by school year", input$map_action),
+         x = "School year", y = "Median risk ratio (times as likely)",
+         caption = "Dashed line: parity (1). Orange: Black/White; blue: Hispanic/White. Source: TEA.") +
+    coord_cartesian(clip = "off") +
+    explorer_theme +
+    theme(panel.grid.major.y = element_line(colour = "#E8EFF6"),
+          plot.margin = margin(10, 70, 10, 10))
 })
 ```
